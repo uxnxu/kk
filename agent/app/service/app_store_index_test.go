@@ -3,10 +3,8 @@ package service
 import (
 	"archive/zip"
 	"bytes"
-	"context"
 	"encoding/json"
 	"io"
-	"net"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -19,7 +17,6 @@ import (
 	"github.com/1Panel-dev/1Panel/agent/app/model"
 	"github.com/1Panel-dev/1Panel/agent/constant"
 	"github.com/1Panel-dev/1Panel/agent/global"
-	"github.com/1Panel-dev/1Panel/agent/utils/xpack"
 )
 
 func TestAppStoreIndexUsesCacheUntilRevisionChanges(t *testing.T) {
@@ -66,7 +63,7 @@ func TestAppStoreIndexUsesCacheUntilRevisionChanges(t *testing.T) {
 				t.Fatal(err)
 			}
 			var versionCalls, zipCalls atomic.Int32
-			server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				switch {
 				case strings.HasSuffix(r.URL.Path, "1panel.json.version.txt"):
 					versionCalls.Add(1)
@@ -84,14 +81,9 @@ func TestAppStoreIndexUsesCacheUntilRevisionChanges(t *testing.T) {
 				}
 			}))
 			t.Cleanup(server.Close)
-			transport := server.Client().Transport.(*http.Transport).Clone()
-			transport.TLSClientConfig.InsecureSkipVerify = true
-			transport.DialContext = func(ctx context.Context, network, _ string) (net.Conn, error) {
-				return (&net.Dialer{}).DialContext(ctx, network, server.Listener.Addr().String())
-			}
-			oldProvider := xpack.MultiNodeProvider
-			xpack.MultiNodeProvider = iconSyncTransport{MultiNodeProvider: oldProvider, transport: transport}
-			t.Cleanup(func() { xpack.MultiNodeProvider = oldProvider; transport.CloseIdleConnections() })
+			oldRepoURL := appStoreRepoURL
+			appStoreRepoURL = func() string { return server.URL }
+			t.Cleanup(func() { appStoreRepoURL = oldRepoURL })
 
 			res, err := (AppService{}).GetAppUpdate()
 			if (err != nil) != tc.wantErr || res == nil && !tc.wantErr {
