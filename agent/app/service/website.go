@@ -455,8 +455,7 @@ func (w WebsiteService) CreateWebsite(create request.WebsiteCreate) (err error) 
 			if err != nil {
 				return err
 			}
-			app, err := appRepo.GetFirst(repo.WithByID(appDetail.AppId))
-			if err != nil {
+			if _, err := appRepo.GetFirst(repo.WithByID(appDetail.AppId)); err != nil {
 				return err
 			}
 			req.Name = create.AppInstall.Name
