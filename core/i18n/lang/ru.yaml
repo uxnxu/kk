@@ -152,18 +152,6 @@ MvBackup: "Переместить данные в резервный катал�
 # оповещение
 ErrAlertSync: "Ошибка синхронизации информации об оповещениях, пожалуйста, проверьте и повторите попытку"
 
-# AI-шлюз
-ErrAIProxyUserGroupIsDefault: "Группу пользователей по умолчанию нельзя удалить."
-ErrAIProxyUserGroupInUse: "Группа пользователей используется и не может быть удалена."
-ErrAIProxyUserGroupExists: "Имя группы пользователей уже существует."
-ErrAIProxyBackendAccountExists: "Этот сервис модели уже импортирован в пул аккаунтов AI Gateway."
-ErrAIProxyModelGroupInUse: "Группа моделей используется и не может быть удалена."
-ErrAIProxyModelGroupExists: "Имя группы моделей уже существует."
-ErrAIProxySensitiveGroupInUse: "Группа чувствительных слов используется и не может быть удалена."
-ErrAIProxySensitiveGroupExists: "Имя группы чувствительных слов уже существует."
-AIProxyContentPolicyViolation: "К сожалению, я не могу обработать этот запрос: его содержимое может не соответствовать политике в отношении контента. Измените запрос и повторите попытку."
-AIBenchmarkRun: "Выполнить тест производительности AI"
-
 # задача
 TaskStart: "{{ .name }} задача начата [START]"
 TaskEnd: "{{ .name }} задача завершена [COMPLETED]"
@@ -186,23 +174,6 @@ Start: "Начать"
 SubTask: "Подзадача"
 Skip: "Пропустить ошибки и продолжить..."
 Success: "Успешно"
-
-# задачи умной маршрутизации AI-шлюза
-AIProxySmartRouteCreateTask: "Создание образцов умной маршрутизации AI-шлюза"
-AIProxySmartRouteCreateSubTask: "Создание образцов и генерация векторов"
-AIProxySmartRouteCreateStart: "Начато создание образцов, всего: {{ .total }}"
-AIProxySmartRouteCreateFailed: "[{{ .current }}/{{ .total }}] Ошибка создания: type={{ .type }} label={{ .label }} error={{ .err }}"
-AIProxySmartRouteCreateSuccess: "[{{ .current }}/{{ .total }}] Создано: sampleID={{ .id }} type={{ .type }} label={{ .label }}"
-AIProxySmartRouteCreateComplete: "Создание завершено: успешно {{ .success }}, с ошибкой {{ .failed }}"
-AIProxySmartRouteCreateError: "Не удалось создать образцы: ошибок {{ .failed }}, последняя ошибка"
-AIProxySmartRouteRebuildTask: "Перестроение векторов образцов умной маршрутизации AI-шлюза"
-AIProxySmartRouteRebuildSubTask: "Перестроение векторов образцов"
-AIProxySmartRouteEmbeddingRequired: "Требуются endpoint и модель Embedding"
-AIProxySmartRouteRebuildStart: "Начато перестроение векторов образцов, всего: {{ .total }}"
-AIProxySmartRouteRebuildFailed: "[{{ .current }}/{{ .total }}] Ошибка перестроения: sampleID={{ .id }} type={{ .type }} label={{ .label }} error={{ .err }}"
-AIProxySmartRouteRebuildSuccess: "[{{ .current }}/{{ .total }}] Перестроено: sampleID={{ .id }} type={{ .type }} label={{ .label }}"
-AIProxySmartRouteRebuildComplete: "Перестроение завершено: успешно {{ .success }}, с ошибкой {{ .failed }}"
-AIProxySmartRouteRebuildError: "Не удалось перестроить векторы образцов: ошибок {{ .failed }}, последняя ошибка"
 
 # пакетная задача агента
 BatchInstallAgent: "Пакетная установка агентов"
@@ -513,88 +484,6 @@ LocalAppSyncDispatch: "Отправка запросов синхронизац�
 LocalAppSyncDispatchNode: "Отправка запроса синхронизации узлу {{.node}} (задача узла: {{.taskID}})"
 ErrLocalAppSyncDisabled: "Синхронизация локальных приложений между узлами отключена"
 
-# MCP connection document
-MCPDocumentTitle: "Инструкция для настройки подключения 1Panel MCP"
-MCPDocumentIntro: "Передайте этот файл ИИ-агенту и попросите выполнить настройку по инструкции. Файл содержит полный Token; храните его конфиденциально."
-MCPDocumentTaskTitle: "Задача настройки для ИИ-агента"
-MCPDocumentTask: "Настройте 1Panel MCP в текущей среде для указанного ниже клиента, затем проверьте подключение и обнаружение инструментов. Используйте параметры подключения из приведённого ниже блока конфигурации."
-MCPDocumentClientCodex: "Целевой клиент: Codex. Сначала уточните область действия конфигурации и фактический CODEX_HOME. Используйте действующий config.toml (по умолчанию ~/.codex/config.toml) и объедините приведённый ниже TOML с соответствующей записью mcp_servers."
-MCPDocumentClientClaude: "Целевой клиент: Claude. Сначала уточните фактическую версию клиента. Приведённый ниже JSON предназначен для клиентов с поддержкой настройки MCP по HTTP. Используйте место хранения или способ управления конфигурацией, поддерживаемые этой версией; не добавляйте удалённую конфигурацию HTTP в раздел, предназначенный только для stdio."
-MCPDocumentClientGeneric: "Целевой клиент: универсальный MCP-клиент. Сначала определите используемый клиент и область действия конфигурации. Если это неясно, спросите пользователя; не угадывайте расположение файла. Объедините параметры подключения ниже согласно синтаксису клиента."
-MCPDocumentSteps: |-
-  1. Убедитесь, что целевой клиент поддерживает Streamable HTTP и заголовки запросов Bearer. Если версия их не поддерживает, объясните причину.
-  2. Прочитайте существующую конфигурацию и создайте резервную копию. Добавьте единственную запись сервера ниже, сохранив остальные настройки MCP и клиента. Если такое имя уже существует, обновите только эту запись.
-  3. Запишите URL и Authorization без изменения значений. Не создавайте новый Token и не меняйте права панели или состояние службы. Не помещайте Token в историю команд, журналы, ответы или Git.
-  4. Не отключайте проверку сертификатов HTTPS. Для частного CA запросите у пользователя доверенный CA; не доверяйте сертификату сервера автоматически и не отключайте проверку TLS. Используйте HTTP только в доверенных сетях; перед передачей через недоверенную сеть настройте HTTPS.
-  5. Перезагрузите конфигурацию средствами клиента и проверьте инициализацию MCP и tools/list. Не выполняйте tools/call или операции записи. Если перезагрузка недоступна, сообщите о необходимости нового сеанса или перезапуска. Сохранение файла само по себе не означает успешного подключения.
-  6. Укажите клиент, расположение конфигурации, имя сервера, результаты подключения и обнаружения инструментов, а также нерешённые вопросы. Скройте Token.
-MCPDocumentConfigTitle: "Конфигурация подключения"
-MCPDocumentNotes: "Сервер панели проверяет текущие права на инструменты, узлы и права владельца учётных данных при каждом запросе. После создания нового Token обновите конфигурацию клиента. Доступ отклоняется, если учётные данные отключены, отозваны или просрочены."
-MCPDocumentHTTPWarning: "Этот адрес использует незашифрованный HTTP. Перед использованием в недоверенной сети настройте HTTPS."
-
-# MCP management
-ErrMCPConflict: "Конфликт данных MCP. Обновите и проверьте."
-ErrMCPSettingsChanged: "Настройки службы изменились. Обновите и проверьте перед сохранением."
-ErrMCPCredentialChanged: "Учётные данные изменились. Обновите и проверьте перед отправкой."
-ErrMCPCredentialRevoked: "Учётные данные отозваны. Создайте новые."
-ErrMCPCredentialNameExists: "Имя учётных данных уже существует. Выберите другое."
-ErrMCPRequestReused: "Конфликт параметров запроса. Закройте и снова откройте окно."
-ErrMCPInstallationRunning: "Идёт установка. Проверьте журнал установки."
-ErrMCPServiceOperationRunning: "Выполняется операция службы. Обновите после её завершения."
-ErrMCPEndpointManagedByWebsite: "Адрес управляется сайтом. Измените его в настройках сайта."
-ErrMCPWebsiteConfigurationExists: "Есть привязка или незавершённая операция. Отключите «Привязать сайт после установки»."
-ErrMCPWebsiteAlreadyBound: "Сайт уже привязан. Измените или удалите текущую привязку."
-ErrMCPWebsiteNotBound: "Нет привязанного сайта. Обновите перед привязкой."
-ErrMCPWebsiteMissing: "Исходный сайт отсутствует. Удалите недействительную привязку и привяжите снова."
-ErrMCPWebsiteOperationPending: "Операция сайта не подтверждена. Обновите и повторите исходную операцию."
-ErrMCPWebsiteDomainConflict: "Сочетание домена и порта занято. Измените домен или порт."
-ErrMCPWebsiteOwnershipChanged: "Владелец сайта изменился. Проверьте сайт и настройки привязки."
-ErrMCPWebsiteDomainChanged: "Домен сайта изменился. Проверьте его и обновите статус привязки."
-ErrMCPWebsiteDirectoryChanged: "Каталог сайта или права изменились. Восстановите их перед повторной попыткой."
-ErrMCPWebsiteProxyModified: "Конфликт конфигурации прокси. Восстановите настройки прокси MCP."
-ErrMCPWebsiteModified: "Протокол или настройки сайта изменились. Проверьте и обновите."
-ErrMCPWebsiteRequestChanged: "Запись операции не совпадает. Обновите и проверьте результат перед новой операцией."
-ErrMCPWebsiteProxyNotLoaded: "Прокси MCP не загружен. Проверьте настройки сайта и OpenResty."
-ErrMCPWebsiteStateUnconfirmed: "Статус сайта не подтверждён. Проверьте сайт и OpenResty, затем обновите."
-ErrMCPPolicyChanged: "Каталог инструментов или права изменились. Обновите и проверьте перед сохранением."
-ErrMCPCatalogUnavailable: "Каталог инструментов недоступен. Проверьте статус службы."
-ErrMCPDisabled: "Служба MCP не включена."
-ErrMCPSecretKeyUnavailable: "Шифрование учётных данных недоступно. Повторите позже."
-ErrMCPSecretInvalid: "Не удалось расшифровать Token. Создайте его заново."
-ErrMCPCredentialInactive: "Учётные данные отключены, просрочены или отозваны."
-ErrMCPAuditUnavailable: "Аудит операций недоступен. Сначала проверьте результат операции."
-ErrMCPEndpointUnavailable: "Сначала настройте корректный адрес MCP."
-ErrMCPWebsitePending: "Результат операции сайта не подтверждён. Обновите и повторите исходную операцию."
-ErrMCPWebsiteUnavailable: "Привязка сайта недоступна. Проверьте сайт и OpenResty."
-ErrMCPWebsiteServiceRequired: "Сначала установите службу 1Panel MCP."
-
-ErrMCPWebsiteHTTPPortRequired: "Для привязки HTTPS используйте HTTP-порт OpenResty."
-
-# MCP installation tasks
-PanelMCP: "1Panel MCP"
-MCPInstallPrepare: "Проверить текущую службу MCP"
-MCPInstallPullImage: "Проверить и загрузить образ"
-MCPInstallCatalog: "Проверить контракт инструментов"
-MCPInstallStarting: "Запустить контейнер и проверить его работоспособность"
-MCPInstallSaving: "Сохранить конфигурацию службы"
-MCPInstallCompleted: "Установка службы MCP завершена"
-MCPInstallRollback: "Установка не удалась; восстановить предыдущую службу MCP"
-MCPInstallBindWebsite: "Создать привязанный сайт"
-MCPInstallWebsiteFailed: "Служба установлена, привязка сайта не удалась. Исправьте её в настройках службы."
-MCPInstallInterrupted: "Перезапуск панели прервал установку. Проверьте статус службы."
-MCPInstallFailed: "Установка не удалась. Проверьте Docker, образ и журналы панели."
-MCPInstallRecoveryFailed: "Установка не удалась, служба восстановлена не полностью. Проверьте её статус."
-MCPInstallLocalImage: "Образ уже есть локально; пропустить загрузку"
-MCPInstallVerifyImage: "Проверить версию образа и контракт управляемой службы"
-MCPInstallVerifiedImage: "Образ успешно проверен"
-
 PHPExtensionsNoTargets: "После исключения исходного узла не осталось целевых узлов"
 PHPExtensionsSyncTask: "Синхронизация шаблона расширений PHP [{{ .name }}]"
 PHPExtensionsSyncSkipped: "На узле [{{ .node }}] уже есть идентичный шаблон; пропущено"
-MCPInstallCleanup: "Очистка предыдущего контейнера"
-MCPInstallOldContainerRemoved: "Предыдущий контейнер удалён"
-MCPInstallOldImageRemoved: "Предыдущий образ удалён"
-MCPInstallOldImageKept: "Предыдущий образ сохранён"
-MCPInstallOldImageRetained: "Предыдущий образ используется или имеет другие теги; он сохранён."
-MCPInstallCleanupSkipped: "Предыдущий контейнер отсутствует; удаление образа пропущено."
-MCPInstallCleanupFailed: "Служба MCP обновлена, но старые ресурсы очищены не полностью. Проверьте их вручную."

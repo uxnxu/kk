@@ -1,7 +1,5 @@
 # базовые ошибки
 ErrInvalidParams: 'Неверный запрос: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'Неверный формат пользовательских аргументов MCP'
-ErrMcpGatewayArgsConflict: 'Аргумент {{ .name }} управляется 1Panel и не может быть задан в пользовательских аргументах'
 ErrTokenParse: 'Ошибка токена: {{ .detail }}'
 ErrInitialPassword: 'Исходный пароль неверен'
 ErrInternalServer: 'Внутренняя ошибка: {{ .detail }}'
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: 'Срок хранения истории экспо�
 ErrSystemLogKeywordFilterUnsupported: 'Текущая версия системы не поддерживает фильтрацию системных журналов по ключевым словам (требуется systemd 237 или новее)'
 ErrStructTransform: 'Ошибка преобразования: {{ .err }}'
 ErrNotSupportType: 'Тип не поддерживается: {{ .name }}'
-
-# файловый AI
-ErrFileAINotEnabled: 'Поиск с AI в файлах выключен или не выбран аккаунт. В управлении файлами откройте «AI-аккаунт», включите и выберите аккаунт.'
-ErrFileAISearchBadPattern: 'Недопустимый шаблон поиска (regex и т.п.): {{ .detail }}'
-FileAISearchEmptyDir: 'В этом пути нет файлов или каталогов для отображения (или все отфильтрованы).'
 
 # удаленная загрузка
 ErrWgetRemoteFailed: 'Неверный или недоступный URL удалённой загрузки: {{ .detail }}'
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: 'Группа используется другим ве
 Decrypt: 'Расшифровать'
 
 # агент
-ErrAgentAccountBound: 'Акаунт привязан к агенту'
-ErrTerminalAIAccountInUse: 'Этот сервис модели сейчас используется Terminal AI. Смените учетную запись в настройках Terminal AI или отключите Terminal AI и повторите попытку.'
-ErrFileAIAccountInUse: 'Этот сервис модели используется ИИ файлового менеджера. Смените учетную запись в его настройках или отключите ИИ и повторите попытку.'
-ErrAgentAccountUnavailable: 'Связь с аккаунтом недоступна: {{ .err }}'
-ErrAgentProviderNotSupported: 'Провайдер агента не поддерживается'
-ErrAgentAccountRequired: 'Выберите аккаунт агента'
-ErrAgentAccountNotVerified: 'Аккаунт не подтверждён'
-ErrAgentAccountModelsRequired: 'Настройте хотя бы одну модель'
-ErrAgentAccountSingleInitialModel: 'Для этого провайдера можно настроить не более одной модели'
-ErrAgentModelNotInAccount: 'Модель не настроена в выбранном аккаунте'
-ErrAgentVerifyModelInUse: 'Эта модель используется для проверки аккаунта. Перед удалением выберите другую модель проверки'
-ErrAgentFallbackModelDuplicate: 'Резервные модели не могут дублироваться'
-ErrAgentFallbackModelPrimary: 'Резервная модель не может совпадать с основной'
-ErrAgentModelInUse: 'Эта модель всё ещё используется агентом: {{ .name }}'
-ErrAgentBaseURLRequired: 'Нужен базовый URL'
-ErrAgentApiKeyRequired: 'Нужен API-ключ'
-ErrAgentComposeRequired: 'Нужен compose'
-ErrAgentIDRequired: 'Нужен ID агента'
-ErrAgentAccountIDRequired: 'Нужен ID аккаунта'
-ErrAgentLimitReached: 'Community Edition поддерживает до {{ .max }} AI-агентов. Обновитесь до Business Edition, чтобы использовать их без ограничений'
-ErrAgentWebsiteBound: 'Этот агент уже связан с сайтом'
-ErrAgentWebsiteTypeUnsupported: 'Можно связывать только proxy- или static-сайты'
-ErrAgentWebsiteInUse: 'Этот сайт уже связан с другим агентом'
-ErrAgentWebsiteUnbindUnsupported: 'Сайты one-click deployment нельзя отвязать вручную'
-ErrQwenPawAuthRequest: 'Не удалось обновить учетные данные QwenPaw: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'Текущие учетные данные QwenPaw не совпадают с записью 1Panel. Сбросьте пароль QwenPaw или восстановите учетные данные в файле .env приложения'
-ErrQwenPawAuthDisabled: 'В QwenPaw не включена аутентификация при входе'
-ErrHermesPairingCodeUnavailable: 'Код сопряжения временно недоступен в Hermes, возможно из-за проблем с сетью. Повторите попытку позже.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'Когда групповая политика Feishu — белый список, политика личных сообщений не может быть кодом сопряжения.'
 
 # резервное копирование и настройки оповещений
 Localhost: 'Локальная машина'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: 'Не удалось определить имя п�
 ErrComposeProjectNameEmpty: 'Не удалось получить имя проекта из конфигурации Docker Compose или родительского каталога файла. Введите имя и повторите попытку.'
 ErrComposeNameInvalid: 'Недопустимое имя проекта Compose: оно должно начинаться со строчной буквы или цифры, содержать только строчные буквы, цифры, дефисы и подчёркивания и иметь длину от 1 до 256 символов.'
 ErrAppVersionUnavailable: 'Эта версия приложения удалена из удаленного сервиса. Выберите другую версию и повторите попытку.'
-ErrVllmGB10ProOnly: 'Эта версия vLLM доступна только в профессиональной редакции 1Panel.'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway можно обновлять только в пределах одного типа базы данных (SQLite или PostgreSQL).'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'Резервная копия AI Gateway и целевое приложение должны использовать один и тот же тип базы данных (SQLite или PostgreSQL).'
-ErrHermesUpgradeVersion: 'Hermes Agent можно обновить только до более нового распознанного выпуска, разрешённого настройкой обновления между основными версиями. Для возврата к старой версии восстановите резервную копию.'
 ErrAppWarn: 'Ненормальное состояние, проверьте журнал'
 ErrAppParamKey: 'Поле параметра {{ .name }} ненормально'
 ErrAppUpgrade: 'Обновление приложения {{ .name }} не удалось {{ .err }}'
@@ -527,11 +487,6 @@ FileConvert: 'Преобразование формата файла'
 Clamscan: 'Сканировать {{ .name }}'
 TaskScan: 'Сканировать'
 
-# задача - AI
-OllamaModelPull: 'Вытянуть модель Ollama {{ .name }}'
-OllamaModelSize: 'Получить размер модели Ollama {{ .name }}'
-AIBenchmarkRun: "Выполнить тест производительности AI"
-
 # задача - снимок
 Snapshot: 'Снимок'
 SnapDBInfo: 'Запись информации о базе данных 1Panel'
@@ -668,26 +623,7 @@ MountDiskErr: 'Не удалось подключить диск, {{ .err }}'
 XfsNotFound: 'Файловая система xfs не обнаружена, сначала установите xfsprogs'
 
 # терминал
-TerminalAIBlockedRiskyCommand: 'Опасная команда заблокирована: {{ .command }}'
-TerminalAIThinking: 'AI думает...'
 TerminalOutputTruncated: '[вывод усечён, показан только недавний вывод]'
-TerminalAIReadyToExecute: 'Обдумывание завершено, нажмите Enter для выполнения (время: {{ .duration }}, token: {{ .tokens }})'
-TerminalAIRequestFailed: 'Ошибка запроса AI: {{ .err }}'
-
-# AI-шлюз
-ErrAIProxyServiceNotInstalled: 'Сервис {{ .name }} не установлен'
-ErrAIProxyModelAccountNotFound: 'Сервис модели {{ .id }} не найден'
-ErrAIProxyModelMapRequired: 'Это поле обязательно.'
-ErrAIProxyModelMapInvalid: 'Сопоставление моделей должно быть допустимым JSON-объектом: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'Сопоставление моделей не может быть пустым'
-ErrAIProxyModelMapEmptyExternalModel: 'Сопоставление моделей содержит пустую запрошенную модель'
-ErrAIProxyModelMapEmptyUpstreamModel: 'Upstream-модель для {{ .model }} не может быть пустой'
-AIProxyUserFallback: 'Удаленный пользователь (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: 'ИИ-шлюз 1Panel'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'Цепочка Docker DOCKER-USER не найдена. Перезапустите Docker и повторите попытку'

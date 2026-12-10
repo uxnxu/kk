@@ -1,7 +1,5 @@
 # ralat asas
 ErrInvalidParams: 'Permintaan tidak sah: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'Format argumen tersuai MCP tidak sah'
-ErrMcpGatewayArgsConflict: 'Argumen {{ .name }} diurus oleh 1Panel dan tidak boleh ditetapkan dalam argumen tersuai'
 ErrTokenParse: 'Token tidak sah: {{ .detail }}'
 ErrInitialPassword: 'Kata laluan asal salah'
 ErrInternalServer: 'Ralat pelayan: {{ .detail }}'
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: 'Tempoh simpanan rekod eksport mestilah antara 1 hing
 ErrSystemLogKeywordFilterUnsupported: 'Versi sistem semasa tidak menyokong penapisan kata kunci log sistem (memerlukan systemd 237 atau lebih baharu)'
 ErrStructTransform: 'Ralat penukaran: {{ .err }}'
 ErrNotSupportType: 'Jenis tidak disokong: {{ .name }}'
-
-# AI fail
-ErrFileAINotEnabled: 'Carian AI fail dimatikan atau tiada akaun. Dalam Pengurusan Fail, gunakan Akaun AI, aktifkan dan pilih akaun.'
-ErrFileAISearchBadPattern: 'Corak carian tidak sah (regex dsb.): {{ .detail }}'
-FileAISearchEmptyDir: 'Tiada fail atau direktori di bawah laluan ini (atau semua ditapis).'
 
 # muat turun jauh
 ErrWgetRemoteFailed: 'Muat turun jauh gagal atau URL tidak boleh diakses: {{ .detail }}'
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: 'Kumpulan sedang digunakan oleh tapak web lain dan tidak
 Decrypt: 'Dekripsi'
 
 # ejen
-ErrAgentAccountBound: 'Akaun terikat kepada ejen'
-ErrTerminalAIAccountInUse: 'Perkhidmatan model ini sedang digunakan oleh Terminal AI. Tukar akaun dalam tetapan Terminal AI atau nyahaktifkan Terminal AI, kemudian cuba lagi.'
-ErrFileAIAccountInUse: 'Perkhidmatan model ini sedang digunakan oleh AI pengurusan fail. Tukar akaun dalam tetapannya atau nyahaktifkan AI tersebut, kemudian cuba lagi.'
-ErrAgentAccountUnavailable: 'Sambungan akaun tidak tersedia: {{ .err }}'
-ErrAgentProviderNotSupported: 'Penyedia ejen tidak disokong'
-ErrAgentAccountRequired: 'Pilih akaun ejen terlebih dahulu'
-ErrAgentAccountNotVerified: 'Akaun ejen belum disahkan'
-ErrAgentAccountModelsRequired: 'Sila konfigur sekurang-kurangnya satu model'
-ErrAgentAccountSingleInitialModel: 'Penyedia ini membenarkan paling banyak satu model dikonfigurasi'
-ErrAgentModelNotInAccount: 'Model tidak dikonfigurasikan dalam akaun yang dipilih'
-ErrAgentVerifyModelInUse: 'Model ini digunakan untuk mengesahkan akaun. Pilih model pengesahan lain sebelum memadamkannya'
-ErrAgentFallbackModelDuplicate: 'Model fallback tidak boleh berulang'
-ErrAgentFallbackModelPrimary: 'Model fallback tidak boleh sama dengan model utama'
-ErrAgentModelInUse: 'Masih ada ejen terikat yang menggunakan model ini: {{ .name }}'
-ErrAgentBaseURLRequired: 'URL asas diperlukan'
-ErrAgentApiKeyRequired: 'Kunci API diperlukan'
-ErrAgentComposeRequired: 'Kandungan compose diperlukan'
-ErrAgentIDRequired: 'ID ejen diperlukan'
-ErrAgentAccountIDRequired: 'ID akaun diperlukan'
-ErrAgentLimitReached: 'Edisi Community menyokong sehingga {{ .max }} ejen AI. Naik taraf ke Edisi Business untuk penggunaan tanpa had'
-ErrAgentWebsiteBound: 'Ejen ini sudah dipautkan ke laman web'
-ErrAgentWebsiteTypeUnsupported: 'Hanya laman web proxy atau statik boleh dipautkan'
-ErrAgentWebsiteInUse: 'Laman web ini sudah dipautkan ke ejen lain'
-ErrAgentWebsiteUnbindUnsupported: 'Laman web one-click deployment tidak menyokong nyahikat manual'
-ErrQwenPawAuthRequest: 'Gagal mengemas kini kelayakan QwenPaw: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'Kelayakan QwenPaw semasa tidak sepadan dengan rekod 1Panel. Tetapkan semula kata laluan QwenPaw atau pulihkan kelayakan dalam fail .env aplikasi'
-ErrQwenPawAuthDisabled: 'Pengesahan log masuk belum didayakan dalam QwenPaw'
-ErrHermesPairingCodeUnavailable: 'Kod pasangan buat sementara waktu tidak wujud dalam Hermes, mungkin disebabkan masalah rangkaian. Sila cuba lagi sebentar nanti.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'Apabila dasar kumpulan Feishu ialah senarai benarkan, dasar DM tidak boleh menggunakan kod pasangan.'
 
 # sandaran dan tetapan amaran
 Localhost: 'Mesin Tempatan'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: 'Gagal menghurai nama projek daripada output konfigu
 ErrComposeProjectNameEmpty: 'Nama projek tidak dapat diperoleh daripada konfigurasi Docker Compose atau direktori induk fail. Masukkan nama dan cuba lagi.'
 ErrComposeNameInvalid: 'Nama projek Compose tidak sah: mesti bermula dengan huruf kecil atau nombor, hanya mengandungi huruf kecil, nombor, tanda sempang dan garis bawah, serta sepanjang 1-256 aksara.'
 ErrAppVersionUnavailable: 'Versi aplikasi ini telah dialih keluar daripada perkhidmatan jauh. Sila pilih versi lain dan cuba lagi.'
-ErrVllmGB10ProOnly: 'Versi vLLM ini hanya tersedia dalam 1Panel Edisi Profesional.'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway hanya boleh dinaik taraf dalam jenis pangkalan data yang sama (SQLite atau PostgreSQL).'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'Sandaran AI Gateway dan aplikasi sasaran mesti menggunakan jenis pangkalan data yang sama (SQLite atau PostgreSQL).'
-ErrHermesUpgradeVersion: 'Hermes Agent hanya boleh dinaik taraf kepada keluaran lebih baharu yang dikenal pasti dan dibenarkan oleh tetapan naik taraf antara versi utama. Untuk kembali kepada versi lama, pulihkan sandaran.'
 ErrAppWarn: 'Status tidak normal, sila semak log'
 ErrAppParamKey: 'Parameter {{ .name }} medan tidak normal'
 ErrAppUpgrade: 'Peningkatan {{ .name }} aplikasi gagal {{ .err }}'
@@ -527,11 +487,6 @@ FileConvert: 'Penukaran Format Fail'
 Clamscan: 'Imbas {{ .name }}'
 TaskScan: 'Imbas'
 
-# tugas - AI
-OllamaModelPull: 'Tarik model Ollama {{ .name }}'
-OllamaModelSize: 'Dapatkan saiz model Ollama {{ .name }}'
-AIBenchmarkRun: "Jalankan penanda aras AI"
-
 # tugas - syot kilat
 Snapshot: 'Syot kilat'
 SnapDBInfo: 'Tulis maklumat pangkalan data 1Panel'
@@ -668,26 +623,7 @@ MountDiskErr: 'Gagal mengkaitkan cakera, {{ .err }}'
 XfsNotFound: 'Sistem fail xfs tidak dikesan, sila pasang xfsprogs terlebih dahulu'
 
 # terminal
-TerminalAIBlockedRiskyCommand: 'Perintah berisiko telah disekat: {{ .command }}'
-TerminalAIThinking: 'AI sedang berfikir...'
 TerminalOutputTruncated: '[output dipotong, hanya output terkini dipaparkan]'
-TerminalAIReadyToExecute: 'Pemikiran selesai, tekan Enter untuk jalankan (tempoh: {{ .duration }}, token: {{ .tokens }})'
-TerminalAIRequestFailed: 'Permintaan AI gagal: {{ .err }}'
-
-# gerbang AI
-ErrAIProxyServiceNotInstalled: 'Perkhidmatan {{ .name }} belum dipasang'
-ErrAIProxyModelAccountNotFound: 'Perkhidmatan model {{ .id }} tidak ditemui'
-ErrAIProxyModelMapRequired: 'Medan ini wajib diisi.'
-ErrAIProxyModelMapInvalid: 'Pemetaan model mestilah objek JSON yang sah: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'Pemetaan model tidak boleh kosong'
-ErrAIProxyModelMapEmptyExternalModel: 'Pemetaan model mengandungi model permintaan kosong'
-ErrAIProxyModelMapEmptyUpstreamModel: 'Model upstream untuk {{ .model }} tidak boleh kosong'
-AIProxyUserFallback: 'Pengguna dipadam (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: 'Gerbang AI 1Panel'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'Rantaian DOCKER-USER Docker tidak ditemui. Mulakan semula Docker dan cuba lagi'

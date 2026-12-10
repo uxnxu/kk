@@ -1,7 +1,5 @@
 # 基礎錯誤
 ErrInvalidParams: '請求參數錯誤: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'MCP 自訂參數格式錯誤'
-ErrMcpGatewayArgsConflict: '參數 {{ .name }} 由 1Panel 管理，不能在自訂參數中設定'
 ErrTokenParse: 'Token 產生錯誤: {{ .detail }}'
 ErrInitialPassword: '原密碼錯誤'
 ErrInternalServer: '服務內部錯誤: {{ .detail }}'
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: '匯出記錄保留天數必須介於 1 到 30 天之
 ErrSystemLogKeywordFilterUnsupported: '目前系統版本不支援系統日誌關鍵字篩選（需要 systemd 237 或更高版本）'
 ErrStructTransform: '型別轉換失敗: {{ .err }}'
 ErrNotSupportType: '系統暫不支援目前類型: {{ .name }}'
-
-# 檔案 AI
-ErrFileAINotEnabled: '請先在檔案管理頁透過「AI 帳號」啟用檔案 AI 搜尋並選擇帳號。'
-ErrFileAISearchBadPattern: '搜尋條件無效（正則或全詞）: {{ .detail }}'
-FileAISearchEmptyDir: '目前目錄下沒有可列出的檔案或資料夾（或均被過濾）。'
 
 # 遠端下載
 ErrWgetRemoteFailed: '遠端下載網址無效或無法存取：{{ .detail }}'
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: '分組正在被其他網站使用，無法刪除'
 Decrypt: '解密'
 
 # 智慧體
-ErrAgentAccountBound: '該帳號已綁定到智能體，無法刪除，請重試。'
-ErrTerminalAIAccountInUse: '該模型服務正被終端 AI 使用，請在終端 AI 設定中更換帳號或關閉終端 AI 後再試。'
-ErrFileAIAccountInUse: '該模型服務正被檔案管理 AI 使用，請在檔案管理 AI 設定中更換帳號或關閉檔案管理 AI 後再試。'
-ErrAgentAccountUnavailable: '帳號連線資訊不可用，錯誤：{{ .err }}，請重試'
-ErrAgentProviderNotSupported: '暫不支援該智能體提供商，請重試'
-ErrAgentAccountRequired: '請選擇智能體帳號後重試'
-ErrAgentAccountNotVerified: '帳號未驗證通過，請重試'
-ErrAgentAccountModelsRequired: '請至少配置一個模型'
-ErrAgentAccountSingleInitialModel: '目前提供商最多可設定一個模型'
-ErrAgentModelNotInAccount: '所選模型未配置在當前帳號中，請重試'
-ErrAgentVerifyModelInUse: '該模型正用於驗證帳號，請先選擇其他驗證模型後再刪除'
-ErrAgentFallbackModelDuplicate: '備用模型不能重複'
-ErrAgentFallbackModelPrimary: '備用模型不能與主模型相同'
-ErrAgentModelInUse: '仍有智能體正在使用該模型：{{ .name }}'
-ErrAgentBaseURLRequired: 'Base URL 不可為空，請重試'
-ErrAgentApiKeyRequired: 'API Key 不可為空，請重試'
-ErrAgentComposeRequired: '自訂編排內容不可為空，請重試'
-ErrAgentIDRequired: '智能體 ID 不可為空，請重試'
-ErrAgentAccountIDRequired: '帳號 ID 不可為空，請重試'
-ErrAgentLimitReached: '社群版最多支援建立 {{ .max }} 個 AI 智能體，升級至商業版即可無限制使用'
-ErrAgentWebsiteBound: '該智能體已關聯網站'
-ErrAgentWebsiteTypeUnsupported: '只能關聯反向代理或靜態網站'
-ErrAgentWebsiteInUse: '該網站已被其他智能體關聯'
-ErrAgentWebsiteUnbindUnsupported: '一鍵部署網站不支援手動解綁'
-ErrQwenPawAuthRequest: 'QwenPaw 驗證資訊更新失敗: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'QwenPaw 目前憑據與 1Panel 記錄不一致，請先重設 QwenPaw 密碼或還原應用程式 .env 中的憑據'
-ErrQwenPawAuthDisabled: 'QwenPaw 尚未啟用登入驗證'
-ErrHermesPairingCodeUnavailable: '配對碼在 Hermes 中暫時不存在，可能是由於網路原因，請稍後再試'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: '飛書群組策略為白名單時，私聊策略不能為配對碼'
 
 # 備份與告警設定
 Localhost: '本機'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: '解析 Docker Compose 設定輸出中的專案名�
 ErrComposeProjectNameEmpty: '無法從 Docker Compose 設定或檔案父目錄中推導出專案名稱，請填寫名稱後重試'
 ErrComposeNameInvalid: 'Compose 專案名稱格式錯誤：必須以小寫字母或數字開頭，僅支援小寫字母、數字、- 和 _，長度為 1-256 個字元'
 ErrAppVersionUnavailable: '目前應用程式版本已從遠端服務下架，請選擇其他版本後重試'
-ErrVllmGB10ProOnly: '此 vLLM 版本僅支援 1Panel 專業版'
-ErrAIGatewayDatabaseTypeMismatch: 'AI 閘道只能在相同資料庫類型（SQLite 或 PostgreSQL）之間升級。'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'AI 閘道備份與目標應用程式的資料庫類型（SQLite 或 PostgreSQL）必須一致，無法跨資料庫類型還原。'
-ErrHermesUpgradeVersion: 'Hermes Agent 只能升級至可辨識且符合跨版本升級設定的較新版本。如需還原舊版本，請使用備份還原。'
 ErrAppWarn: '狀態異常，請檢視日誌'
 ErrAppParamKey: '參數{{ .name }} 欄位異常'
 ErrAppUpgrade: '應用程式{{ .name }} 升級失敗{{ .err }}'
@@ -527,11 +487,6 @@ FileConvert: '檔案格式轉換'
 Clamscan: '掃描 {{ .name }}'
 TaskScan: '掃描'
 
-# 任務 - AI
-OllamaModelPull: '拉取 Ollama 模型{{ .name }}'
-OllamaModelSize: '取得 Ollama 模型{{ .name }} 大小'
-AIBenchmarkRun: '執行 AI 基準測試'
-
 # 任務 - 快照
 Snapshot: '快照'
 SnapDBInfo: '寫入1Panel 資料庫資訊'
@@ -668,26 +623,7 @@ MountDiskErr: '掛載磁碟失敗，{{ .err }}'
 XfsNotFound: '未偵測到 xfs 檔案系統，請先安裝 xfsprogs'
 
 # 終端
-TerminalAIBlockedRiskyCommand: '已攔截風險命令：{{ .command }}'
-TerminalAIThinking: 'AI 正在思考...'
 TerminalOutputTruncated: '[輸出已截斷，僅顯示最近輸出]'
-TerminalAIReadyToExecute: '思考完成，請按 Enter 執行（耗時 {{ .duration }}，token：{{ .tokens }}）'
-TerminalAIRequestFailed: 'AI 請求失敗：{{ .err }}'
-
-# AI 閘道
-ErrAIProxyServiceNotInstalled: '{{ .name }} 服務未安裝'
-ErrAIProxyModelAccountNotFound: '模型服務 {{ .id }} 不存在'
-ErrAIProxyModelMapRequired: '請填寫必填項'
-ErrAIProxyModelMapInvalid: '模型映射必須是合法的 JSON 物件：{{ .err }}'
-ErrAIProxyModelMapEmpty: '模型映射不能為空'
-ErrAIProxyModelMapEmptyExternalModel: '模型映射中存在空的請求模型'
-ErrAIProxyModelMapEmptyUpstreamModel: '模型 {{ .model }} 的上游模型不能為空'
-AIProxyUserFallback: '已刪除使用者 (ID: {{ .id }})'
-AIProviderBailian: '阿里雲百煉'
-AIProviderBailianCodingPlan: '阿里雲百煉 Coding Plan'
-AIProviderArk: '火山方舟'
-AIProviderArkCodingPlan: '火山方舟 Coding Plan'
-AIProvider1PanelGateway: '1Panel AI 閘道'
 
 # 防火牆
 ErrDockerIptablesChainUnavailable: '未偵測到 Docker 的 DOCKER-USER 鏈，請重新啟動 Docker 後再試'

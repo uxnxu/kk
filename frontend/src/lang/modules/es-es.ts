@@ -776,126 +776,6 @@ const message = {
             'La dirección de acceso predeterminada es la IP del host. Para modificarla, diríjase a la configuración de "Dirección de acceso predeterminada" en la página de ajustes del panel.',
         localIP: 'IP local',
     },
-    benchmarkPlan: {
-        logAutoRefresh: 'Actualización automática',
-        logWindowHelp:
-            'Solo se muestran los registros recientes. Descargue el archivo seleccionado para ver todo el contenido.',
-        prefixTokens: 'Tokens de prefijo',
-        seed: 'Semilla aleatoria',
-        report: 'Informe',
-        prepareTimeoutHelp: 'Límite de preparación, excluido del tiempo límite total.',
-        pointTimeoutHelp:
-            'Tiempo independiente por punto, con inicio, calentamiento y solicitudes; limitado por el tiempo total restante.',
-        totalTimeoutHelp: 'Empieza tras la preparación, incluye puntos e intervalos y detiene la prueba al agotarse.',
-        concurrencyLevels: 'Niveles de concurrencia',
-        concurrencyHelp: 'Los niveles se ejecutan en secuencia. Cada valor limita las solicitudes simultáneas.',
-        requestCountMode: 'Cantidad de solicitudes',
-        fixedRequestMode: 'Solicitudes fijas por nivel',
-        scaledRequestMode: 'Calcular según la concurrencia',
-        requestsPerPoint: 'Solicitudes por nivel',
-        requestCountFormula:
-            'Por nivel: valor fijo o max(concurrencia × multiplicador, mínimo de solicitudes). Total del escenario: suma de los niveles × repeticiones, sin calentamiento.',
-        controlLog: 'Registro de preparación y control',
-        executionLog: 'Registro de ejecución',
-        pointLog: 'Punto n.º {0} · {1} · Registro de ejecución',
-        archivedLog: '{0} (archivo histórico {1})',
-        tokenLengths: 'Tokens de entrada / salida',
-        kind: 'Categoría de resultados',
-        kindServe: 'serve (pruebas normales)',
-        kindPD: 'pd (mediciones de Prefill/Decode)',
-        saveDetailed: 'Guardar detalles de solicitudes',
-        saveDetailedHelp:
-            'Guarda longitudes, latencias, texto generado y errores de cada solicitud. Al desactivarlo se conservan las métricas resumidas y se reduce el tamaño de los archivos.',
-        parameters: 'Parámetros',
-        temperatureHelp:
-            'Controla la aleatoriedad de la respuesta. Cero suele producir resultados más estables; los valores altos aumentan la aleatoriedad.',
-        pointTimeout: 'Tiempo límite por punto (segundos)',
-        temperature: 'Temperatura de muestreo',
-        requestUrl: 'URL de API',
-        invalidRequestUrl:
-            'Introduzca una URL HTTP(S) completa terminada en /chat/completions o /completions, sin credenciales, parámetros de consulta ni fragmentos.',
-        requestRateHelp:
-            'Se aplica solo a este escenario. La tasa ilimitada respeta los límites de concurrencia; se admite QPS fraccionario.',
-        tokenizerModeHelp:
-            'Los modos disponibles dependen de la versión de vLLM de la imagen de prueba. La carga del tokenizador se comprueba al preparar la tarea.',
-        invalidBaseUrl: 'Introduzca una URL HTTP(S) válida sin credenciales, consultas ni fragmentos.',
-        invalidEndpoint:
-            'Introduzca una ruta compatible con el protocolo seleccionado que termine en {0}, sin parámetros de consulta ni fragmentos.',
-        invalidTokenizer:
-            'Use un directorio absoluto o un ID de repositorio; no se admiten rutas relativas, comas ni saltos de línea.',
-        invalidRequestRate: 'Seleccione sin límite o introduzca un número finito mayor que 0; se admiten decimales.',
-        invalidCaCert:
-            'Introduzca la ruta absoluta del certificado CA en el nodo principal, sin comas ni saltos de línea.',
-        bodyOverride: 'El cuerpo adicional no puede sobrescribir {0}.',
-        invalidBody: 'Introduzca un objeto JSON válido.',
-        invalidConcurrencies: 'Indique entre 1 y 100 valores de concurrencia, cada uno un entero entre 1 y 100000.',
-        emptyRequestCount:
-            'Al calcular según la concurrencia, el multiplicador y el mínimo de solicitudes no pueden ser ambos 0.',
-        requestCountLimit: 'Las solicitudes calculadas por punto no pueden superar 1000000.',
-        contextExceeded: 'Los tokens de entrada, salida y reserva de plantilla superan el límite de contexto.',
-        planLimit: 'Indique entre 1 y 100 escenarios con un máximo de 2000 puntos.',
-
-        caCertHelp:
-            'Seleccione un certificado CA del servidor principal para verificar servicios HTTPS. Déjelo vacío para usar los certificados del sistema.',
-        extraBody: 'Cuerpo adicional de la solicitud',
-        entryKey: 'Nombre del parámetro',
-        entryValue: 'Valor del parámetro',
-        tokenizerMode: 'Modo del tokenizador',
-        requireIdle: 'Comprobar que el servicio esté inactivo antes de comenzar',
-        requireIdleHelp:
-            'Consulta /metrics una vez antes del calentamiento y la prueba de carga. Se detiene si el servicio está ocupado o no se puede verificar su estado. No impide otro tráfico durante la prueba.',
-        trustRemoteCode: 'Confiar en código remoto',
-        trustRemoteCodeHelp:
-            'Permite ejecutar código de tokenización del repositorio del modelo dentro del contenedor de pruebas. Actívelo solo si es necesario y confía en la fuente.',
-        tokenizerModes: { auto: 'Automático (recomendado)', slow: 'Tokenizador lento', mistral: 'Tokenizador Mistral' },
-        quickDescription: 'Verifica la conectividad y la medición con una sola solicitud.',
-        regularDescription: 'Cargas cortas, medias y largas para pruebas habituales de rendimiento.',
-        fullDescription:
-            'Varios escenarios, niveles de concurrencia y repeticiones, con entradas largas y prefijos compartidos.',
-        customDescription: 'Empiece con un escenario, configure sus parámetros y añada más según necesite.',
-        scenarios: 'Escenarios',
-        scenarioCount: 'Escenarios ({count} en total)',
-        scenarioHelp:
-            'Cada escenario define los tokens de entrada/salida, los niveles de concurrencia y los parámetros de las solicitudes. Los niveles se prueban en secuencia; cada nivel se ejecuta según el número de repeticiones configurado y cada ejecución genera un punto de medición.',
-        builtIn: 'Integrado',
-        builtInHelp: 'Los esquemas integrados no se pueden editar ni eliminar. Ajuste una copia al crear una prueba.',
-        modified: 'Modificado',
-
-        imageExists: 'Disponible localmente',
-        imageNeedsPull: 'Requiere descarga',
-        remark: 'Observaciones',
-        source: 'Servicio local',
-        mode: 'Plan de prueba',
-        quick: 'Comprobación rápida',
-        regular: 'Normal',
-        full: 'Completa',
-        custom: 'Personalizada',
-        addScenario: 'Añadir escenario',
-        advanced: 'Configuración avanzada',
-        points: 'Puntos',
-        warmups: 'Solicitudes de calentamiento',
-        fixedRequests: 'Solicitudes fijas',
-        multiplier: 'Solicitudes por concurrencia',
-        minRequests: 'Solicitudes mínimas',
-        trials: 'Repeticiones',
-        prefixRatio: 'Proporción de prefijo compartido',
-        totalTimeout: 'Tiempo límite de ronda (s)',
-        prepareTimeout: 'Tiempo límite de preparación (s)',
-        interval: 'Intervalo entre puntos (s)',
-        context: 'Límite de contexto (0: desconocido)',
-        reserve: 'Tokens reservados para plantilla',
-        storage: 'Límite de almacenamiento (MiB)',
-        stopOnError: 'Detener los siguientes puntos si hay errores',
-        caCert: 'Ruta del certificado CA',
-        validTrials: 'Válidas / total',
-        retry: 'Repetir puntos seleccionados',
-        environment: 'Entorno',
-        plan: 'Configuración fijada',
-        retryHelp: 'Solo se repiten los puntos anómalos seleccionados, con los mismos parámetros y nuevas semillas.',
-        secretHelp: 'Las copias no incluyen claves API ni cabeceras. Vuelva a introducirlas si es necesario.',
-        resultHelp:
-            'La mediana y los mínimos/máximos solo incluyen ejecuciones correctas sin anomalías. P99 es la mediana de los P99 de cada ejecución. La caché y el tráfico externo no están controlados.',
-    },
     benchmarkSettings: {
         imagePullHelp:
             'La imagen {image} es grande y la descarga puede tardar, según la velocidad de la red. Puede configurar un espejo del registro para acelerar la descarga. Puede cerrar el diálogo de tareas; la descarga continuará en segundo plano. Consulte el progreso en el centro de tareas.',
@@ -1524,7 +1404,6 @@ const message = {
     monitor: {
         hostMonitor: 'Monitoreo del host',
         gpuMonitor: 'Monitoreo de GPU',
-        vllmMonitor: 'Monitoreo de vLLM',
         globalFilter: 'Filtro Global',
         enableMonitor: 'Estado de Monitoreo',
         storeDays: 'Días de Retención',
@@ -1688,19 +1567,6 @@ const message = {
         cursorBar: 'Barra',
         scrollback: 'Scrollback',
         scrollSensitivity: 'Sensibilidad de scroll',
-        aiAssistant: 'Asistente de IA',
-        aiAccountHelper:
-            'Use el servicio de modelo seleccionado para generar y rellenar comandos. Para modelos locales como Ollama y vLLM, use un servicio de modelo personalizado.',
-        aiPrefix: 'Prefijo de activación',
-        aiPrefixHelper:
-            'Introduzca "prefijo + espacio" y pulse Enter para activar la generación de comandos por IA; por ejemplo: {0} ayúdame a consultar la información del disco.',
-        aiRiskCommands: 'Intercepción de comandos de riesgo',
-        aiRiskCommandsHelper:
-            'Configure los comandos de riesgo que se deben interceptar, uno por línea. Si coinciden, se bloqueará la generación y se devolverán como comentarios.',
-        aiSummary:
-            'Cuando una línea comienza con el prefijo {0} y pulsa Enter, se activa la generación de comandos por IA.',
-        aiPrefixAsciiVisible:
-            'Solo se admiten caracteres ASCII visibles. No se permiten espacios, caracteres CJK ni símbolos de ancho completo.',
         saveHelper: '¿Está seguro de que desea guardar la configuración actual de la terminal?',
     },
     toolbox: {
@@ -1863,9 +1729,7 @@ const message = {
         resource: 'Recurso',
         detail: {
             dashboard: 'Resumen general',
-            ai: 'IA',
             skills_hub: 'Repositorio de Skills',
-            ai_proxy: 'Proxy de IA',
             ai_benchmark: 'Benchmark',
             groups: 'Grupo',
             hosts: 'Host',
@@ -1929,76 +1793,6 @@ const message = {
         linkFile: 'Enlace simbólico',
         shareList: 'Lista de compartidos',
         fileTools: 'Herramientas de archivos',
-        aiSearchHitLines: 'Líneas coincidentes',
-        aiSearch: 'Búsqueda con IA',
-        aiSearchTitle: 'Búsqueda con IA',
-        aiSearchHint:
-            'Busca el contenido del archivo línea por línea. Usa los botones a la derecha de la fila de búsqueda y las "Condiciones avanzadas" debajo. Cuando la cuenta de IA esté activada y guardada, también se podrá generar un resumen en Markdown.',
-        aiSearchAccountTitle: 'Cuenta de IA',
-        aiSearchAccountIntro: 'Elige un servicio de modelo grande para generar resúmenes y guarda los cambios.',
-        aiSearchAccountEnable: 'Activar búsqueda de IA en archivos',
-        aiSearchSaveAccount: 'Guardar configuración de la cuenta',
-        aiSearchSectionQuery: 'Búsqueda',
-        aiSearchSectionConditions: 'Condiciones de búsqueda',
-        aiSearchResultsSection: 'Resultados del análisis',
-        aiSearchContentLabel: 'Contenido de búsqueda',
-        aiSearchDirLabel: 'Directorio',
-        aiSearchExtLabel: 'Extensión del archivo',
-        aiSearchModifiedPreset: 'Hora de modificación',
-        aiSearchSizePresetLabel: 'Tamaño del archivo',
-        aiSearchTimeAny: 'Cualquier momento',
-        aiSearchTime3h: 'Últimas 3 horas',
-        aiSearchTime1d: 'Último 1 día',
-        aiSearchTime7d: 'Últimos 7 días',
-        aiSearchTime30d: 'Últimos 30 días',
-        aiSearchTimeCustom: 'Personalizado',
-        aiSearchSizeAny: 'Sin límite de tamaño',
-        aiSearchSize0_10mb: '0 ~ 10 MB',
-        aiSearchSize10_100mb: '10 MB ~ 100 MB',
-        aiSearchSize100_1gb: '100 MB ~ 1 GB',
-        aiSearchSizeGte1gb: '≥ 1 GB',
-        aiSearchSizeCustom: 'Personalizado (bytes)',
-        aiSearchPlaceholder: 'Introduce el contenido de la búsqueda',
-        aiSearchContainSub: 'Recursivo',
-        aiSearchMaxItems: 'Límite de rutas/archivos incluidos en la búsqueda (enumeración de directorio, 1–2000)',
-        aiSearchRun: 'Iniciar análisis',
-        aiSearchTruncated: 'Hay demasiados elementos del directorio; solo se incluyó parte de la lista.',
-        aiSearchPreFiltered: 'Las rutas relativas se filtraron previamente por palabra clave.',
-        aiSearchMeta: 'Elementos analizados: {0} | Duración {1} | Tokens {2}',
-        aiSearchQueryRequired: 'Introduce una descripción de búsqueda o palabras clave',
-        aiSearchContentHits: 'Coincidencias de contenido',
-        aiSearchContentScanMeta: 'Análisis de contenido: se leyeron {0} archivos de texto.',
-        aiSearchNoLineHits: 'No se encontraron líneas que coincidan en los archivos de texto analizados.',
-        aiSearchHitsTruncated: 'Algunos archivos no se analizaron o la lista de coincidencias se truncó por límites.',
-        aiSearchHitFiles: 'Archivos con coincidencias',
-        aiSearchOpenFile: 'Abrir en el editor',
-        aiSearchOpenAtLine: 'Abrir e ir a esta línea',
-        aiSearchGrepOnlyHint:
-            'La IA de archivos está desactivada: solo se ejecuta la búsqueda determinista de contenido, sin llamar al modelo. Activa y guarda la cuenta de IA arriba para obtener resúmenes. La fila de búsqueda y las opciones de abajo siguen aplicando.',
-        aiSearchMatchCase: 'Distinguir mayúsculas y minúsculas',
-        aiSearchWholeWord: 'Palabra completa (límites de palabra en inglés \\b)',
-        aiSearchUseRegex: 'Expresión regular (sintaxis Go RE2)',
-        aiSearchExtensions: 'Extensiones de archivo (separadas por comas, p. ej. go,ts,md)',
-        aiSearchMinSize: 'Tamaño mínimo del archivo (bytes, 0 = sin límite)',
-        aiSearchMaxSize: 'Tamaño máximo del archivo (bytes, 0 = sin límite)',
-        aiSearchSectionAdvanced: 'Condiciones avanzadas',
-        aiSearchLimitMaxItems: 'Total de archivos a buscar',
-        aiSearchLimitMaxScan: 'Archivos para escanear contenido',
-        aiSearchLimitMaxBytes: 'Límite de lectura por archivo',
-        aiSearchLimitHitsPerFile: 'Líneas coincidentes por archivo',
-        aiSearchLimitTotalHits: 'Total de líneas coincidentes',
-        aiSearchLimitUnitEntries: 'elementos',
-        aiSearchLimitUnitFiles: 'archivos',
-        aiSearchLimitUnitBytes: 'B',
-        aiSearchLimitUnitLines: 'líneas',
-        aiSearchMaxScanFiles: 'Máximo de archivos para escanear contenido',
-        aiSearchMaxFileBytes:
-            'Máximo de bytes leídos de cada archivo durante el escaneo de contenido. A diferencia del filtro de tamaño anterior (el tamaño en disco decide si entra en la lista), este limita cuánto se lee realmente para la coincidencia.',
-        aiSearchMaxHitsPerFile: 'Máximo de líneas coincidentes por archivo',
-        aiSearchMaxTotalHits: 'Límite total de líneas coincidentes',
-        aiSearchGrepMetaContent:
-            'Escaneo de contenido: {0} elementos totales, {1} archivos de texto leídos (según las condiciones actuales; se aplican límites de tamaño/cantidad). Duración {2}',
-        aiSearchAdvancedResetDefaults: 'Restablecer límites predeterminados',
         zip: 'Comprimido',
         group: 'Grupo',
         path: 'Ruta',
@@ -2913,9 +2707,6 @@ const message = {
         app: 'La edición comercial permite ver información de servicio, monitoreo, etc. vía app móvil.',
         cluster:
             'Actualizar a la edición comercial permite gestionar clústeres primario-réplica de MySQL/Postgres/Redis.',
-        vllm: 'Actualiza a la edición comercial para desplegar vLLM, monitorizar servicios, consultar registros y gestionar las operaciones diarias desde un solo lugar.',
-        'model-downloader':
-            'Actualiza a la edición comercial para explorar modelos destacados, gestionar descargas, reutilizar vLLM Recipes y configurar los orígenes de descarga y las credenciales de acceso.',
         offLine: 'Sin conexión',
     },
     clean: {
@@ -3055,12 +2846,6 @@ const message = {
         showLocal: 'Mostrar apps locales',
         reload: 'Recargar',
         upgradeWarn: 'Actualizar reemplazará docker-compose.yml. Si hay cambios, puede ver la comparación.',
-        openclawHttpsUpgradeNoticeTitle:
-            'Nota: Las siguientes instrucciones solo se aplican a quienes actualicen OpenClaw de las versiones 2026.3.13 a 2026.3.22 hacia la versión 2026.3.23 o posterior:',
-        openclawHttpsUpgradeNoticeItem1:
-            'Después de la actualización, el acceso del agente vuelve a HTTP. Vaya a Configuración -> Ajustes -> Seguridad y compruebe la dirección de acceso.',
-        openclawHttpsUpgradeNoticeItem2:
-            'Si antes utilizaba un sitio web con proxy inverso, cambie el destino del proxy a http://IP:Port.',
         newVersion: 'Nueva versión',
         oldVersion: 'Versión actual',
         composeDiff: 'Comparación de archivos',
@@ -4180,7 +3965,6 @@ const message = {
         expiresProAlert:
             'Aviso: Tu licencia de Pro Edition expirará en {0} días y todas las funciones de Pro Edition dejarán de estar disponibles. Renueva pronto para asegurar el uso continuo.',
         menu: 'Pro',
-        upage: 'Constructor Web con IA',
         proAlert: 'Actualiza a la edición comercial para usar esta función',
         opsReport: {
             name: 'Informe de operaciones',
@@ -4808,8 +4592,6 @@ const message = {
                 'Los permisos de administrador de nodo en el nodo principal son elevados. Asígnelos con cuidado según las necesidades reales de administración.',
             permissionLinkageTip:
                 'Si hay dependencias, los permisos relacionados se seleccionarán automáticamente; tras quitarlos manualmente, algunas funciones pueden mostrar "El usuario actual no tiene permiso".',
-            allViewPermissionHelper: 'Concede todos los permisos de visualización para AI Gateway.',
-            apiKeyViewPermissionHelper: 'Solo permite ver las API Keys de AI Gateway.',
             masterOnlyPermission: 'Permiso del nodo principal',
             masterOnlyPermissionHelper: 'Este permiso solo tiene efecto en el nodo principal.',
             view: 'Ver',
@@ -6108,27 +5890,6 @@ const message = {
             clusterTitle3: 'Estado de Replicación',
             clusterContent3:
                 'Muestra estado de replicación maestro-esclavo y retrasos, ayudando a diagnosticar problemas de sincronización',
-            modelDownloaderTitle1: 'Modelos destacados',
-            modelDownloaderContent1:
-                'Explora modelos destacados, filtra por familia y proveedor de pesos, consulta los detalles e inicia descargas.',
-            modelDownloaderTitle2: 'Descarga de modelos',
-            modelDownloaderContent2:
-                'Descarga modelos de Hugging Face y ModelScope, consulta el progreso, cancela o reintenta tareas y gestiona los archivos locales.',
-            modelDownloaderTitle3: 'vLLM Recipes',
-            modelDownloaderContent3:
-                'Explora y sincroniza Recipes oficiales, gestiona recetas personalizadas y reutiliza parámetros de despliegue compatibles con cada modelo.',
-            modelDownloaderTitle4: 'Configuración',
-            modelDownloaderContent4:
-                'Configura el directorio de descarga, las direcciones de origen, los tokens de acceso y la sincronización automática de modelos destacados.',
-            vllmTitle1: 'Despliegue de modelos',
-            vllmContent1:
-                'Selecciona el directorio del modelo y la imagen del contenedor, configura GPU, puertos y parámetros de inicio, y crea instancias de vLLM.',
-            vllmTitle2: 'Monitorización del servicio',
-            vllmContent2:
-                'Consulta el estado de las instancias, el número de solicitudes, el rendimiento y la latencia del servicio de modelos.',
-            vllmTitle3: 'Operaciones diarias',
-            vllmContent3:
-                'Inicia, detén, reinicia y elimina instancias, consulta registros, abre terminales y realiza el seguimiento de las tareas.',
         },
         node: {
             master: 'Nodo Principal',

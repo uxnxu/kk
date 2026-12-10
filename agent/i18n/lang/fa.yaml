@@ -1,7 +1,5 @@
 # خطاهای پایه
 ErrInvalidParams: 'درخواست نامعتبر: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'قالب آرگومان‌های سفارشی MCP نامعتبر است'
-ErrMcpGatewayArgsConflict: 'آرگومان {{ .name }} توسط 1Panel مدیریت می‌شود و نمی‌توان آن را در آرگومان‌های سفارشی تنظیم کرد'
 ErrTokenParse: 'خطا در توکن: {{ .detail }}'
 ErrInitialPassword: 'رمز عبور اصلی اشتباه است'
 ErrInternalServer: 'خطای داخلی سرور: {{ .detail }}'
@@ -17,9 +15,6 @@ ErrStructTransform: 'تبدیل نوع ناموفق بود: {{ .err }}'
 ErrNotSupportType: 'نوع پشتیبانی نمی‌شود: {{ .name }}'
 
 # هوش مصنوعی فایل
-ErrFileAINotEnabled: 'خلاصه‌سازی هوش مصنوعی مدیریت فایل نیاز به فعال بودن حساب هوش مصنوعی در مدیریت فایل دارد. جستجوی صرفاً محتوایی زمانی که هوش مصنوعی خاموش است همچنان کار می‌کند.'
-ErrFileAISearchBadPattern: 'الگوی جستجوی فایل نامعتبر است (عبارت منظم یا کل کلمه): {{ .detail }}'
-FileAISearchEmptyDir: 'هیچ فایل یا دایرکتوری در این مسیر یافت نشد (یا همه ورودی‌ها فیلتر شدند).'
 
 # دانلود از راه دور
 ErrWgetRemoteFailed: 'دانلود از راه دور ناموفق بود یا URL قابل دسترس نیست: {{ .detail }}'
@@ -69,35 +64,6 @@ ErrGroupIsInWebsiteUse: 'گروه توسط یک وب‌سایت در حال اس
 Decrypt: "رمزگشایی"
 
 # عامل
-ErrAgentAccountBound: 'حساب به یک عامل متصل است و قابل حذف نیست'
-ErrTerminalAIAccountInUse: 'این سرویس مدل در حال حاضر توسط ترمینال هوش مصنوعی استفاده می‌شود. حساب را در تنظیمات ترمینال هوش مصنوعی تغییر دهید یا ترمینال هوش مصنوعی را غیرفعال کرده و دوباره تلاش کنید.'
-ErrFileAIAccountInUse: 'این سرویس مدل توسط هوش مصنوعی مدیریت فایل استفاده می‌شود. حساب را در تنظیمات آن تغییر دهید یا هوش مصنوعی مدیریت فایل را غیرفعال کرده و دوباره تلاش کنید.'
-ErrAgentAccountUnavailable: 'اتصال حساب در دسترس نیست: {{ .err }}'
-ErrAgentProviderNotSupported: 'ارائه‌دهنده عامل پشتیبانی نمی‌شود'
-ErrAgentAccountRequired: 'ابتدا یک حساب عامل انتخاب کنید'
-ErrAgentAccountNotVerified: 'حساب عامل تأیید نشده است'
-ErrAgentAccountModelsRequired: 'لطفاً حداقل یک مدل پیکربندی کنید'
-ErrAgentAccountSingleInitialModel: 'برای این ارائه‌دهنده حداکثر یک مدل می‌توان پیکربندی کرد'
-ErrAgentModelNotInAccount: 'مدل در حساب انتخاب شده پیکربندی نشده است'
-ErrAgentVerifyModelInUse: 'این مدل برای بررسی حساب استفاده می‌شود. پیش از حذف، مدل بررسی دیگری انتخاب کنید'
-ErrAgentFallbackModelDuplicate: 'مدل‌های جایگزین نمی‌توانند تکراری باشند'
-ErrAgentFallbackModelPrimary: 'مدل جایگزین نمی‌تواند با مدل اصلی یکی باشد'
-ErrAgentModelInUse: 'یک عامل متصل هنوز از این مدل استفاده می‌کند: {{ .name }}'
-ErrAgentBaseURLRequired: 'آدرس پایه الزامی است'
-ErrAgentApiKeyRequired: 'کلید API الزامی است'
-ErrAgentComposeRequired: 'محتوای Compose الزامی است'
-ErrAgentIDRequired: 'شناسه عامل الزامی است'
-ErrAgentAccountIDRequired: 'شناسه حساب الزامی است'
-ErrAgentLimitReached: 'نسخه انجمن تا {{ .max }} عامل هوش مصنوعی را پشتیبانی می‌کند. برای عامل‌های نامحدود به نسخه تجاری ارتقاء دهید'
-ErrAgentWebsiteBound: 'این عامل قبلاً به یک وب‌سایت متصل است'
-ErrAgentWebsiteTypeUnsupported: 'فقط وب‌سایت‌های پراکسی یا استاتیک قابل اتصال هستند'
-ErrAgentWebsiteInUse: 'این وب‌سایت قبلاً به عامل دیگری متصل است'
-ErrAgentWebsiteUnbindUnsupported: 'وب‌سایت‌های استقرار یافته را نمی‌توان به صورت دستی قطع اتصال کرد'
-ErrQwenPawAuthRequest: 'به‌روزرسانی اطلاعات ورود QwenPaw ناموفق بود: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'اطلاعات ورود فعلی QwenPaw با رکورد 1Panel مطابقت ندارد. گذرواژه QwenPaw را بازنشانی کنید یا اطلاعات ورود فایل .env برنامه را بازیابی کنید'
-ErrQwenPawAuthDisabled: 'احراز هویت ورود در QwenPaw فعال نشده است'
-ErrHermesPairingCodeUnavailable: 'کد جفت‌سازی به طور موقت در هرمس در دسترس نیست، احتمالاً به دلیل مشکلات شبکه. لطفاً بعداً دوباره تلاش کنید.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'وقتی خط مشی گروه فیشو لیست سفید باشد، خط مشی DM نمی‌تواند کد جفت‌سازی باشد.'
 
 # پشتیبان‌گیری و تنظیمات هشدار
 Localhost: 'محلی'
@@ -139,10 +105,6 @@ ErrComposeProjectNameParse: 'تجزیه نام پروژه از خروجی پیک
 ErrComposeProjectNameEmpty: 'نام پروژه از پیکربندی Docker Compose یا پوشه والد فایل قابل استخراج نیست. یک نام وارد کرده و دوباره تلاش کنید.'
 ErrComposeNameInvalid: 'نام پروژه Compose نامعتبر است: باید با حرف کوچک یا عدد شروع شود، فقط شامل حروف کوچک، اعداد، خط تیره و زیرخط باشد و ۱ تا ۲۵۶ نویسه داشته باشد.'
 ErrAppVersionUnavailable: 'این نسخه برنامه از سرویس راه دور حذف شده است. لطفاً نسخه دیگری را انتخاب کرده و دوباره تلاش کنید.'
-ErrVllmGB10ProOnly: 'این نسخه vLLM فقط در نسخه حرفه‌ای 1Panel در دسترس است.'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway فقط در همان نوع پایگاه داده (SQLite یا PostgreSQL) قابل ارتقا است.'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'نسخه پشتیبان AI Gateway و برنامه مقصد باید از یک نوع پایگاه داده (SQLite یا PostgreSQL) استفاده کنند.'
-ErrHermesUpgradeVersion: 'Hermes Agent فقط می‌تواند به نسخه جدیدتر و شناخته‌شده‌ای ارتقا یابد که تنظیمات ارتقا بین نسخه‌های اصلی اجازه می‌دهد. برای بازگشت به نسخه قدیمی، نسخه پشتیبان را بازیابی کنید.'
 ErrAppWarn: 'وضعیت برنامه غیرعادی است؛ لاگ‌ها را بررسی کنید'
 ErrAppParamKey: 'پارامتر برنامه نامعتبر است: {{ .name }}'
 ErrAppUpgrade: 'ارتقاء برنامه ناموفق بود: {{ .name }} {{ .err }}'
@@ -528,9 +490,6 @@ Clamscan: "اسکن {{ .name }}"
 TaskScan: "اسکن"
 
 # وظیفه - هوش مصنوعی
-OllamaModelPull: 'دریافت مدل Ollama {{ .name }}'
-OllamaModelSize: 'دریافت اندازه مدل Ollama: {{ .name }}'
-AIBenchmarkRun: 'اجرای معیار سنجش هوش مصنوعی'
 
 # وظیفه - اسنپ‌شات
 Snapshot: 'تصویر لحظه‌ای'
@@ -659,7 +618,6 @@ LicenseExceptionAlert: "پنل {{ .node }}{{ .ip }}: {{ .num }} مجوز غیر�
 SSHAndPanelLoginAlert: "پنل {{ .node }}{{ .ip }}: ورود غیرعادی {{ .name }} از {{ .loginIp }}. برای مشاهده جزئیات وارد شوید."
 CronJobSuccessAlert: "پنل {{ .node }}{{ .ip }}: وظیفه زمان‌بندی‌شده {{ .name }} با موفقیت تکمیل شد. برای مشاهده جزئیات وارد شوید."
 
-
 # دیسک
 DeviceNotFound: "دستگاه {{ .name }} یافت نشد"
 DeviceIsMounted: 'دستگاه {{ .name }} متصل است؛ ابتدا قطع اتصال کنید'
@@ -669,26 +627,9 @@ MountDiskErr: 'اتصال ناموفق بود: {{ .err }}'
 XfsNotFound: 'xfs یافت نشد؛ ابتدا xfsprogs را نصب کنید'
 
 # ترمینال
-TerminalAIBlockedRiskyCommand: 'دستور پرخطر مسدود شد: {{ .command }}'
-TerminalAIThinking: 'هوش مصنوعی در حال فکر کردن است...'
 TerminalOutputTruncated: '[خروجی کوتاه شد، فقط خروجی اخیر نمایش داده می‌شود]'
-TerminalAIReadyToExecute: 'تفکر کامل شد، برای اجرا Enter را فشار دهید (مدت زمان: {{ .duration }}، توکن‌ها: {{ .tokens }})'
-TerminalAIRequestFailed: 'درخواست هوش مصنوعی ناموفق بود: {{ .err }}'
 
 # دروازه هوش مصنوعی
-ErrAIProxyServiceNotInstalled: 'سرویس {{ .name }} نصب نشده است'
-ErrAIProxyModelAccountNotFound: 'سرویس مدل {{ .id }} یافت نشد'
-ErrAIProxyModelMapRequired: 'این فیلد الزامی است.'
-ErrAIProxyModelMapInvalid: 'نگاشت مدل باید یک شی JSON معتبر باشد: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'نگاشت مدل نمی‌تواند خالی باشد'
-ErrAIProxyModelMapEmptyExternalModel: 'نگاشت مدل شامل یک مدل درخواست خالی است'
-ErrAIProxyModelMapEmptyUpstreamModel: 'مدل بالادست برای {{ .model }} نمی‌تواند خالی باشد'
-AIProxyUserFallback: 'کاربر حذف شده (شناسه: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: 'درگاه هوش مصنوعی 1Panel'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'زنجیره DOCKER-USER داکر یافت نشد. داکر را راه‌اندازی مجدد کنید و دوباره تلاش کنید'

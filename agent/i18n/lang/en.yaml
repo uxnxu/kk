@@ -1,7 +1,5 @@
 # base errors
 ErrInvalidParams: 'Bad request: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'Invalid MCP custom argument format'
-ErrMcpGatewayArgsConflict: 'Argument {{ .name }} is managed by 1Panel and cannot be set in custom arguments'
 ErrTokenParse: 'Token error: {{ .detail }}'
 ErrInitialPassword: 'Original password is incorrect'
 ErrInternalServer: 'Internal server error: {{ .detail }}'
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: 'Export record retention must be between 1 and 30 day
 ErrSystemLogKeywordFilterUnsupported: 'The current system version does not support system log keyword filtering (requires systemd 237 or later)'
 ErrStructTransform: 'Type conversion failed: {{ .err }}'
 ErrNotSupportType: 'Unsupported type: {{ .name }}'
-
-# file AI
-ErrFileAINotEnabled: 'File-management AI summary requires an enabled AI account in File Management. Content-only search still works when AI is off.'
-ErrFileAISearchBadPattern: 'Invalid file search pattern (regex or whole word): {{ .detail }}'
-FileAISearchEmptyDir: 'No files or directories found under this path (or all entries were filtered).'
 
 # remote download
 ErrWgetRemoteFailed: 'Remote download failed or URL is unreachable: {{ .detail }}'
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: 'Group is in use by a website'
 Decrypt: "Decrypt"
 
 # agent
-ErrAgentAccountBound: 'Account is bound to an agent and cannot be deleted'
-ErrTerminalAIAccountInUse: 'This model service is currently used by Terminal AI. Switch the account in Terminal AI settings or disable Terminal AI and try again.'
-ErrFileAIAccountInUse: 'This model service is currently used by File Management AI. Switch the account in File Management AI settings or disable File Management AI and try again.'
-ErrAgentAccountUnavailable: 'Account connection unavailable: {{ .err }}'
-ErrAgentProviderNotSupported: 'Unsupported agent provider'
-ErrAgentAccountRequired: 'Select an agent account first'
-ErrAgentAccountNotVerified: 'Agent account not verified'
-ErrAgentAccountModelsRequired: 'Please configure at least one model'
-ErrAgentAccountSingleInitialModel: 'This provider supports configuring at most one model'
-ErrAgentModelNotInAccount: 'Model is not configured in the selected account'
-ErrAgentVerifyModelInUse: 'This model is used to verify the account. Select another verification model before deleting it'
-ErrAgentFallbackModelDuplicate: 'Fallback models cannot be duplicated'
-ErrAgentFallbackModelPrimary: 'Fallback model cannot match the primary model'
-ErrAgentModelInUse: 'A bound agent is still using this model: {{ .name }}'
-ErrAgentBaseURLRequired: 'Base URL is required'
-ErrAgentApiKeyRequired: 'API key is required'
-ErrAgentComposeRequired: 'Compose content is required'
-ErrAgentIDRequired: 'Agent ID is required'
-ErrAgentAccountIDRequired: 'Account ID is required'
-ErrAgentLimitReached: 'Community Edition supports up to {{ .max }} AI agents. Upgrade to Business Edition for unlimited agents'
-ErrAgentWebsiteBound: 'This agent is already bound to a website'
-ErrAgentWebsiteTypeUnsupported: 'Only proxy or static websites can be bound'
-ErrAgentWebsiteInUse: 'This website is already bound to another agent'
-ErrAgentWebsiteUnbindUnsupported: 'Deployment websites cannot be unbound manually'
-ErrQwenPawAuthRequest: 'Failed to update QwenPaw credentials: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'The current QwenPaw credentials do not match the 1Panel record. Reset the QwenPaw password or restore the credentials in the application .env file'
-ErrQwenPawAuthDisabled: 'Login authentication is not enabled in QwenPaw'
-ErrHermesPairingCodeUnavailable: 'The pairing code is temporarily unavailable in Hermes, possibly due to network issues. Please try again later.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'When the Feishu group policy is Allowlist, the DM policy cannot be Pairing Code.'
 
 # backup and alert settings
 Localhost: 'Local'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: 'Failed to parse the project name from Docker Compos
 ErrComposeProjectNameEmpty: 'Unable to derive a project name from Docker Compose config or the file parent directory. Enter a name and try again.'
 ErrComposeNameInvalid: 'Invalid Compose project name: it must start with a lowercase letter or number, contain only lowercase letters, numbers, hyphens, and underscores, and be 1-256 characters long.'
 ErrAppVersionUnavailable: 'This application version has been removed from the remote service. Please select another version and try again.'
-ErrVllmGB10ProOnly: 'This vLLM version is available only in 1Panel Professional Edition.'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway can only upgrade within the same database type (SQLite or PostgreSQL).'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'The AI Gateway backup and target application must use the same database type (SQLite or PostgreSQL).'
-ErrHermesUpgradeVersion: 'Hermes Agent can only upgrade to a newer recognized release allowed by its cross-version upgrade policy. Restore an older version from a backup instead.'
 ErrAppWarn: 'App status abnormal; check logs'
 ErrAppParamKey: 'Invalid app parameter: {{ .name }}'
 ErrAppUpgrade: 'App upgrade failed: {{ .name }} {{ .err }}'
@@ -527,11 +487,6 @@ FileConvert: 'File Conversion'
 Clamscan: "Scan {{ .name }}"
 TaskScan: "Scan"
 
-# task - AI
-OllamaModelPull: 'Pull Ollama model {{ .name }}'
-OllamaModelSize: 'Get Ollama model size: {{ .name }}'
-AIBenchmarkRun: 'Run AI benchmark'
-
 # task - snapshot
 Snapshot: 'Snapshot'
 SnapDBInfo: 'Write 1Panel DB info'
@@ -668,26 +623,7 @@ MountDiskErr: 'Mount failed: {{ .err }}'
 XfsNotFound: 'xfs not found; install xfsprogs first'
 
 # terminal
-TerminalAIBlockedRiskyCommand: 'blocked risky command: {{ .command }}'
-TerminalAIThinking: 'AI is thinking...'
 TerminalOutputTruncated: '[output truncated, showing recent output only]'
-TerminalAIReadyToExecute: 'Thinking complete, press Enter to execute (duration: {{ .duration }}, tokens: {{ .tokens }})'
-TerminalAIRequestFailed: 'AI request failed: {{ .err }}'
-
-# AI gateway
-ErrAIProxyServiceNotInstalled: '{{ .name }} service is not installed'
-ErrAIProxyModelAccountNotFound: 'Model service {{ .id }} not found'
-ErrAIProxyModelMapRequired: 'This field is required.'
-ErrAIProxyModelMapInvalid: 'Model mapping must be a valid JSON object: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'Model mapping cannot be empty'
-ErrAIProxyModelMapEmptyExternalModel: 'Model mapping contains an empty request model'
-ErrAIProxyModelMapEmptyUpstreamModel: 'Upstream model for {{ .model }} cannot be empty'
-AIProxyUserFallback: 'Deleted user (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: '1Panel AI Gateway'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'The Docker DOCKER-USER chain was not found. Restart Docker and try again'

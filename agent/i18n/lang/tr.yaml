@@ -1,7 +1,5 @@
 # temel hatalar
 ErrInvalidParams: 'İstek geçersiz: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'MCP özel bağımsız değişken biçimi geçersiz'
-ErrMcpGatewayArgsConflict: '{{ .name }} bağımsız değişkeni 1Panel tarafından yönetilir ve özel bağımsız değişkenlerde ayarlanamaz'
 ErrTokenParse: 'Token hatası: {{ .detail }}'
 ErrInitialPassword: 'Orijinal şifre yanlış'
 ErrInternalServer: 'Sunucu hatası: {{ .detail }}'
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: 'Dışa aktarma kayıtları 1 ile 30 gün arasında s
 ErrSystemLogKeywordFilterUnsupported: 'Mevcut sistem sürümü sistem günlüklerinde anahtar kelime filtrelemeyi desteklemiyor (systemd 237 veya üzeri gerekir)'
 ErrStructTransform: 'Dönüşüm hatası: {{ .err }}'
 ErrNotSupportType: 'Bu tür desteklenmiyor: {{ .name }}'
-
-# dosya AI
-ErrFileAINotEnabled: 'Dosya yönetimi AI araması kapalı veya hesap yok. Dosya Yönetimi’nde AI hesabını açıp etkinleştirin ve bir hesap seçin.'
-ErrFileAISearchBadPattern: 'Geçersiz arama deseni (regex vb.): {{ .detail }}'
-FileAISearchEmptyDir: 'Bu yol altında listelenecek dosya veya klasör yok (veya tümü filtrelendi).'
 
 # uzaktan indirme
 ErrWgetRemoteFailed: 'Uzak indirme başarısız veya URL erişilemiyor: {{ .detail }}'
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: 'Grup başka bir web sitesi tarafından kullanılıyor v
 Decrypt: 'Şifre Çöz'
 
 # ajan
-ErrAgentAccountBound: 'Hesap bir ajana bağlı'
-ErrTerminalAIAccountInUse: 'Bu model hizmeti su anda Terminal AI tarafindan kullaniliyor. Terminal AI ayarlarinda baska bir hesaba gecin veya Terminal AI yi devre disi birakip tekrar deneyin.'
-ErrFileAIAccountInUse: 'Bu model hizmeti dosya yönetimi yapay zekası tarafından kullanılıyor. Ayarlardan hesabı değiştirin veya yapay zekayı devre dışı bırakıp yeniden deneyin.'
-ErrAgentAccountUnavailable: 'Hesap bağlantısı yok: {{ .err }}'
-ErrAgentProviderNotSupported: 'Ajans sağlayıcısı desteklenmiyor'
-ErrAgentAccountRequired: 'Önce bir ajans hesabı seçin'
-ErrAgentAccountNotVerified: 'Ajans hesabı doğrulanmadı'
-ErrAgentAccountModelsRequired: 'Lütfen en az bir model yapılandırın'
-ErrAgentAccountSingleInitialModel: 'Bu sağlayıcı için en fazla bir model yapılandırılabilir'
-ErrAgentModelNotInAccount: 'Model seçilen hesapta yapılandırılmadı'
-ErrAgentVerifyModelInUse: 'Bu model hesap doğrulaması için kullanılıyor. Silmeden önce başka bir doğrulama modeli seçin'
-ErrAgentFallbackModelDuplicate: 'Yedek modeller tekrar edemez'
-ErrAgentFallbackModelPrimary: 'Yedek model birincil modelle aynı olamaz'
-ErrAgentModelInUse: 'Bu modeli hâlâ kullanan bağlı bir ajan var: {{ .name }}'
-ErrAgentBaseURLRequired: 'Temel URL gerekli'
-ErrAgentApiKeyRequired: 'API anahtarı gerekli'
-ErrAgentComposeRequired: 'Compose içeriği gerekli'
-ErrAgentIDRequired: 'Ajans ID gerekli'
-ErrAgentAccountIDRequired: 'Hesap ID gerekli'
-ErrAgentLimitReached: 'Community sürümü en fazla {{ .max }} AI ajanını destekler. Sınırsız kullanım için Business Sürüme yükseltin'
-ErrAgentWebsiteBound: 'Bu ajan zaten bir web sitesine bağlı'
-ErrAgentWebsiteTypeUnsupported: 'Yalnızca proxy veya statik web siteleri bağlanabilir'
-ErrAgentWebsiteInUse: 'Bu web sitesi zaten başka bir ajana bağlı'
-ErrAgentWebsiteUnbindUnsupported: 'Tek tıkla dağıtılan web sitelerinin bağlantısı manuel olarak kaldırılamaz'
-ErrQwenPawAuthRequest: 'QwenPaw kimlik bilgileri güncellenemedi: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'Geçerli QwenPaw kimlik bilgileri 1Panel kaydıyla eşleşmiyor. QwenPaw parolasını sıfırlayın veya uygulamanın .env dosyasındaki kimlik bilgilerini geri yükleyin'
-ErrQwenPawAuthDisabled: 'QwenPaw oturum açma kimlik doğrulaması etkin değil'
-ErrHermesPairingCodeUnavailable: 'Eşleştirme kodu Hermes içinde geçici olarak bulunamıyor; bu durum ağ kaynaklı olabilir. Lütfen daha sonra tekrar deneyin.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'Feishu grup ilkesi izin listesi olduğunda, DM ilkesi eşleştirme kodu olamaz.'
 
 # yedekleme ve uyarı ayarları
 Localhost: 'Yerel Makine'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: 'Docker Compose yapılandırma çıktısından proje
 ErrComposeProjectNameEmpty: 'Docker Compose yapılandırmasından veya dosyanın üst dizininden proje adı türetilemedi. Bir ad girip yeniden deneyin.'
 ErrComposeNameInvalid: 'Geçersiz Compose proje adı: küçük harf veya rakamla başlamalı, yalnızca küçük harf, rakam, kısa çizgi ve alt çizgi içermeli ve 1-256 karakter uzunluğunda olmalıdır.'
 ErrAppVersionUnavailable: 'Bu uygulama sürümü uzak hizmetten kaldırıldı. Lütfen başka bir sürüm seçip tekrar deneyin.'
-ErrVllmGB10ProOnly: 'Bu vLLM sürümü yalnızca 1Panel Professional Edition sürümünde kullanılabilir.'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway yalnızca aynı veritabanı türü (SQLite veya PostgreSQL) içinde yükseltilebilir.'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'AI Gateway yedeği ve hedef uygulama aynı veritabanı türünü (SQLite veya PostgreSQL) kullanmalıdır.'
-ErrHermesUpgradeVersion: 'Hermes Agent yalnızca ana sürümler arası yükseltme ayarının izin verdiği, tanınan daha yeni bir sürüme yükseltilebilir. Eski bir sürüme dönmek için yedekten geri yükleyin.'
 ErrAppWarn: 'Anormal durum, lütfen günlüğü kontrol edin'
 ErrAppParamKey: 'Parametre {{ .name }} alanı anormal'
 ErrAppUpgrade: 'Uygulama {{ .name }} yükseltmesi başarısız {{ .err }}'
@@ -527,11 +487,6 @@ FileConvert: 'Dosya Formatı Dönüştürme'
 Clamscan: '{{ .name }} Tara'
 TaskScan: 'Tara'
 
-# görev - AI
-OllamaModelPull: 'Ollama modeli {{ .name }} çek'
-OllamaModelSize: 'Ollama modeli {{ .name }} boyutunu al'
-AIBenchmarkRun: "AI kıyaslama testini çalıştır"
-
 # görev - anlık görüntü
 Snapshot: 'Anlık Görüntü'
 SnapDBInfo: '1Panel veritabanı bilgilerini yaz'
@@ -668,26 +623,7 @@ MountDiskErr: 'Disk bağlama başarısız, {{ .err }}'
 XfsNotFound: 'XFS dosya sistemi algılanmadı, lütfen önce xfsprogs''i yükleyin'
 
 # terminal
-TerminalAIBlockedRiskyCommand: 'Riskli komut engellendi: {{ .command }}'
-TerminalAIThinking: 'AI dusunuyor...'
 TerminalOutputTruncated: '[çıktı kısaltıldı, yalnızca son çıktı gösteriliyor]'
-TerminalAIReadyToExecute: 'Dusunme tamamlandi, calistirmak icin Enter tusuna basin (sure: {{ .duration }}, token: {{ .tokens }})'
-TerminalAIRequestFailed: 'AI istegi basarisiz oldu: {{ .err }}'
-
-# AI ağ geçidi
-ErrAIProxyServiceNotInstalled: '{{ .name }} servisi kurulu değil'
-ErrAIProxyModelAccountNotFound: 'Model hizmeti {{ .id }} bulunamadı'
-ErrAIProxyModelMapRequired: 'Bu alan zorunludur.'
-ErrAIProxyModelMapInvalid: 'Model eşlemesi geçerli bir JSON nesnesi olmalıdır: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'Model eşlemesi boş olamaz'
-ErrAIProxyModelMapEmptyExternalModel: 'Model eşlemesi boş bir istek modeli içeriyor'
-ErrAIProxyModelMapEmptyUpstreamModel: '{{ .model }} için upstream model boş olamaz'
-AIProxyUserFallback: 'Silinen kullanıcı (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: '1Panel AI Ağ Geçidi'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'Docker DOCKER-USER zinciri bulunamadı. Docker’ı yeniden başlatıp tekrar deneyin'

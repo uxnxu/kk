@@ -1,7 +1,5 @@
 # 基本エラー
 ErrInvalidParams: '不正なリクエスト: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'MCP カスタム引数の形式が正しくありません'
-ErrMcpGatewayArgsConflict: '引数 {{ .name }} は 1Panel によって管理されているため、カスタム引数には設定できません'
 ErrTokenParse: 'トークンエラー: {{ .detail }}'
 ErrInitialPassword: '元のパスワードが違います'
 ErrInternalServer: '内部エラー: {{ .detail }}'
@@ -17,9 +15,6 @@ ErrStructTransform: '型変換エラー: {{ .err }}'
 ErrNotSupportType: '未対応のタイプ: {{ .name }}'
 
 # ファイルAI
-ErrFileAINotEnabled: 'ファイル管理の「AI アカウント」でファイル AI 検索を有効にし、アカウントを選んでください。'
-ErrFileAISearchBadPattern: '検索パターンが無効です（正規表現など）: {{ .detail }}'
-FileAISearchEmptyDir: 'このパス以下に一覧できるファイルまたはフォルダーがありません（またはすべて除外されました）。'
 
 # リモートダウンロード
 ErrWgetRemoteFailed: 'リモートのダウンロード URL が無効か、到達できません：{{ .detail }}'
@@ -69,35 +64,6 @@ ErrGroupIsInWebsiteUse: 'グループは別の Web サイトで使用されて�
 Decrypt: '復号化'
 
 # エージェント
-ErrAgentAccountBound: 'アカウントはエージェントに紐づいています'
-ErrTerminalAIAccountInUse: 'このモデルサービスは Terminal AI で使用中です。Terminal AI の設定で別のアカウントへ切り替えるか、Terminal AI を無効にしてから再試行してください。'
-ErrFileAIAccountInUse: 'このモデルサービスはファイル管理 AI で使用中です。ファイル管理 AI の設定で別のアカウントへ切り替えるか、ファイル管理 AI を無効にしてから再試行してください。'
-ErrAgentAccountUnavailable: 'アカウント接続不可: {{ .err }}'
-ErrAgentProviderNotSupported: 'エージェントプロバイダ非対応'
-ErrAgentAccountRequired: 'まずエージェントアカウントを選択'
-ErrAgentAccountNotVerified: 'アカウント未検証です'
-ErrAgentAccountModelsRequired: '少なくとも 1 つのモデルを設定してください'
-ErrAgentAccountSingleInitialModel: 'このプロバイダーで設定できるモデルは最大 1 つです'
-ErrAgentModelNotInAccount: '選択したモデルはこのアカウントに設定されていません'
-ErrAgentVerifyModelInUse: 'このモデルはアカウント検証に使用されています。削除する前に別の検証モデルを選択してください'
-ErrAgentFallbackModelDuplicate: 'フォールバックモデルは重複できません'
-ErrAgentFallbackModelPrimary: 'フォールバックモデルは主モデルと同じにできません'
-ErrAgentModelInUse: 'このモデルはまだエージェントで使用中です: {{ .name }}'
-ErrAgentBaseURLRequired: 'ベースURLが必要です'
-ErrAgentApiKeyRequired: 'APIキーが必要です'
-ErrAgentComposeRequired: 'Composeが必要です'
-ErrAgentIDRequired: 'エージェントIDが必要です'
-ErrAgentAccountIDRequired: 'アカウントIDが必要です'
-ErrAgentLimitReached: 'Community Edition では AI エージェントを最大 {{ .max }} 件まで作成できます。Business Edition にアップグレードすると無制限で利用できます'
-ErrAgentWebsiteBound: 'このエージェントはすでにサイトに関連付けられています'
-ErrAgentWebsiteTypeUnsupported: '関連付けできるのはプロキシサイトまたは静的サイトのみです'
-ErrAgentWebsiteInUse: 'このサイトはすでに別のエージェントに関連付けられています'
-ErrAgentWebsiteUnbindUnsupported: 'ワンクリックデプロイのサイトは手動で関連解除できません'
-ErrQwenPawAuthRequest: 'QwenPaw 認証情報の更新に失敗しました: {{ .err }}'
-ErrQwenPawAuthOutOfSync: '現在の QwenPaw 認証情報が 1Panel の記録と一致しません。QwenPaw のパスワードをリセットするか、アプリケーションの .env にある認証情報を復元してください'
-ErrQwenPawAuthDisabled: 'QwenPaw でログイン認証が有効になっていません'
-ErrHermesPairingCodeUnavailable: 'Hermes でペアリングコードが一時的に見つかりません。ネットワーク要因の可能性があるため、しばらくしてから再試行してください。'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'Feishu のグループポリシーが許可リストの場合、DM ポリシーをペアリングコードにはできません。'
 
 # バックアップとアラート設定
 Localhost: 'ローカルマシン'
@@ -139,10 +105,6 @@ ErrComposeProjectNameParse: 'Docker Compose 設定出力からプロジェクト
 ErrComposeProjectNameEmpty: 'Docker Compose 設定またはファイルの親ディレクトリからプロジェクト名を推定できません。名前を入力して再試行してください。'
 ErrComposeNameInvalid: 'Compose プロジェクト名の形式が正しくありません。小文字または数字で始まり、小文字、数字、ハイフン、アンダースコアのみを使用した 1～256 文字にしてください。'
 ErrAppVersionUnavailable: '現在のアプリケーションバージョンはリモートサービスから削除されています。別のバージョンを選択して再試行してください。'
-ErrVllmGB10ProOnly: 'この vLLM バージョンは 1Panel プロフェッショナル版でのみ利用できます。'
-ErrAIGatewayDatabaseTypeMismatch: 'AI Gateway は同じデータベース種別（SQLite または PostgreSQL）間でのみアップグレードできます。'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'AI Gateway のバックアップと復元先アプリのデータベース種別（SQLite または PostgreSQL）は一致している必要があります。'
-ErrHermesUpgradeVersion: 'Hermes Agent は、認識可能でメジャーバージョン間のアップグレード設定に適合する新しいリリースにのみアップグレードできます。以前のバージョンに戻すには、バックアップから復元してください。'
 ErrAppWarn: '異常な状態です。ログを確認してください'
 ErrAppParamKey: 'パラメータ {{ .name }} フィールドが異常です'
 ErrAppUpgrade: 'アプリケーション {{ .name }} のアップグレードに失敗しました {{ .err }}'
@@ -527,11 +489,6 @@ FileConvert: 'ファイル形式の変換'
 Clamscan: '{{ .name }} をスキャン'
 TaskScan: 'スキャン'
 
-# タスク - AI
-OllamaModelPull: 'Ollama モデル {{ .name }} をプルします'
-OllamaModelSize: 'Ollama モデル {{ .name }} のサイズを取得します'
-AIBenchmarkRun: "AIベンチマークを実行"
-
 # タスク - スナップショット
 Snapshot: 'スナップショット'
 SnapDBInfo: '1Panel データベース情報を書き込む'
@@ -668,26 +625,9 @@ MountDiskErr: 'ディスクのマウントに失敗しました、{{ .err }}'
 XfsNotFound: 'xfs ファイルシステムが検出されませんでした、最初に xfsprogs をインストールしてください'
 
 # ターミナル
-TerminalAIBlockedRiskyCommand: '危険なコマンドをブロックしました: {{ .command }}'
-TerminalAIThinking: 'AI が考えています...'
 TerminalOutputTruncated: '[出力は切り詰められました。最近の出力のみ表示しています]'
-TerminalAIReadyToExecute: '思考が完了しました。Enter で実行してください（所要時間 {{ .duration }}、token: {{ .tokens }}）'
-TerminalAIRequestFailed: 'AI リクエストに失敗しました: {{ .err }}'
 
 # AIゲートウェイ
-ErrAIProxyServiceNotInstalled: '{{ .name }} サービスはインストールされていません'
-ErrAIProxyModelAccountNotFound: 'モデルサービス {{ .id }} が見つかりません'
-ErrAIProxyModelMapRequired: 'この項目は必須です。'
-ErrAIProxyModelMapInvalid: 'モデルマッピングは有効な JSON オブジェクトである必要があります: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'モデルマッピングは空にできません'
-ErrAIProxyModelMapEmptyExternalModel: 'モデルマッピングに空のリクエストモデルがあります'
-ErrAIProxyModelMapEmptyUpstreamModel: '{{ .model }} の上流モデルは空にできません'
-AIProxyUserFallback: '削除済みユーザー (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: '1Panel AI ゲートウェイ'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'Docker の DOCKER-USER チェーンが見つかりません。Docker を再起動してから再試行してください'

@@ -1,7 +1,5 @@
 # erros básicos
 ErrInvalidParams: 'Requisição inválida: {{ .detail }}'
-ErrMcpGatewayArgsParse: 'Formato inválido dos argumentos personalizados do MCP'
-ErrMcpGatewayArgsConflict: 'O argumento {{ .name }} é gerenciado pelo 1Panel e não pode ser definido nos argumentos personalizados'
 ErrTokenParse: 'Erro de token: {{ .detail }}'
 ErrInitialPassword: 'Senha original incorreta'
 ErrInternalServer: 'Erro interno: {{ .detail }}'
@@ -17,9 +15,6 @@ ErrStructTransform: 'Erro de conversão: {{ .err }}'
 ErrNotSupportType: 'Tipo não suportado: {{ .name }}'
 
 # IA de arquivos
-ErrFileAINotEnabled: 'A pesquisa com IA de arquivos está desativada ou sem conta. Em Gerenciamento de arquivos, use Conta de IA, ative e escolha uma conta.'
-ErrFileAISearchBadPattern: 'Padrão de busca inválido (regex ou opção): {{ .detail }}'
-FileAISearchEmptyDir: 'Nenhum arquivo ou pasta encontrado neste caminho (ou todos foram filtrados).'
 
 # download remoto
 ErrWgetRemoteFailed: 'Falha no download remoto ou URL inacessível: {{ .detail }}'
@@ -69,35 +64,6 @@ ErrGroupIsInWebsiteUse: 'O grupo está sendo usado por outro site e não pode se
 Decrypt: 'Descriptografar'
 
 # agente
-ErrAgentAccountBound: 'Conta vinculada a agente'
-ErrTerminalAIAccountInUse: 'Este serviço de modelo esta sendo usado pelo Terminal AI. Troque a conta nas configuracoes do Terminal AI ou desative o Terminal AI e tente novamente.'
-ErrFileAIAccountInUse: 'Este serviço de modelo está sendo usado pela IA do gerenciador de arquivos. Troque a conta nas configurações ou desative a IA e tente novamente.'
-ErrAgentAccountUnavailable: 'Conexão da conta indisponível: {{ .err }}'
-ErrAgentProviderNotSupported: 'Provedor de agente não suportado'
-ErrAgentAccountRequired: 'Selecione uma conta de agente primeiro'
-ErrAgentAccountNotVerified: 'Conta de agente não verificada'
-ErrAgentAccountModelsRequired: 'Configure pelo menos um modelo'
-ErrAgentAccountSingleInitialModel: 'Este provedor permite configurar no máximo um modelo'
-ErrAgentModelNotInAccount: 'O modelo não está configurado na conta selecionada'
-ErrAgentVerifyModelInUse: 'Este modelo é usado para verificar a conta. Selecione outro modelo de verificação antes de excluí-lo'
-ErrAgentFallbackModelDuplicate: 'Os modelos de fallback não podem ser duplicados'
-ErrAgentFallbackModelPrimary: 'O modelo de fallback não pode ser igual ao modelo principal'
-ErrAgentModelInUse: 'Ainda há um agente vinculado usando este modelo: {{ .name }}'
-ErrAgentBaseURLRequired: 'URL base obrigatória'
-ErrAgentApiKeyRequired: 'Chave API obrigatória'
-ErrAgentComposeRequired: 'Conteúdo de compose obrigatório'
-ErrAgentIDRequired: 'ID do agente obrigatório'
-ErrAgentAccountIDRequired: 'ID da conta obrigatório'
-ErrAgentLimitReached: 'A edição Community suporta até {{ .max }} agentes de IA. Faça upgrade para a edição Business para usar agentes ilimitados'
-ErrAgentWebsiteBound: 'Este agente já está vinculado a um site'
-ErrAgentWebsiteTypeUnsupported: 'Somente sites proxy ou estáticos podem ser vinculados'
-ErrAgentWebsiteInUse: 'Este site já está vinculado a outro agente'
-ErrAgentWebsiteUnbindUnsupported: 'Sites implantados em um clique não podem ser desvinculados manualmente'
-ErrQwenPawAuthRequest: 'Falha ao atualizar as credenciais do QwenPaw: {{ .err }}'
-ErrQwenPawAuthOutOfSync: 'As credenciais atuais do QwenPaw não correspondem ao registro do 1Panel. Redefina a senha do QwenPaw ou restaure as credenciais no arquivo .env do aplicativo'
-ErrQwenPawAuthDisabled: 'A autenticação de login não está ativada no QwenPaw'
-ErrHermesPairingCodeUnavailable: 'O código de pareamento está temporariamente indisponível no Hermes, possivelmente por causa de rede. Tente novamente mais tarde.'
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: 'Quando a política de grupo do Feishu é Lista de permissões, a política de DM não pode ser Código de pareamento.'
 
 # backup e configurações de alerta
 Localhost: 'Máquina Local'
@@ -139,10 +105,6 @@ ErrComposeProjectNameParse: 'Falha ao analisar o nome do projeto na saída de co
 ErrComposeProjectNameEmpty: 'Não foi possível derivar um nome de projeto da configuração do Docker Compose nem do diretório pai do arquivo. Informe um nome e tente novamente.'
 ErrComposeNameInvalid: 'Nome de projeto Compose inválido: deve começar com uma letra minúscula ou número, conter apenas letras minúsculas, números, hífens e sublinhados e ter de 1 a 256 caracteres.'
 ErrAppVersionUnavailable: 'Esta versão do aplicativo foi removida do serviço remoto. Selecione outra versão e tente novamente.'
-ErrVllmGB10ProOnly: 'Esta versão do vLLM está disponível apenas no 1Panel Professional Edition.'
-ErrAIGatewayDatabaseTypeMismatch: 'O AI Gateway só pode ser atualizado dentro do mesmo tipo de banco de dados (SQLite ou PostgreSQL).'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'O backup do AI Gateway e o aplicativo de destino devem usar o mesmo tipo de banco de dados (SQLite ou PostgreSQL).'
-ErrHermesUpgradeVersion: 'O Hermes Agent só pode ser atualizado para uma versão reconhecida mais recente permitida pela configuração de atualização entre versões principais. Para voltar a uma versão anterior, restaure um backup.'
 ErrAppWarn: 'Status anormal, verifique o log'
 ErrAppParamKey: 'O campo de parâmetro {{ .name }} está anormal'
 ErrAppUpgrade: 'Falha na atualização do aplicativo {{ .name }} {{ .err }}'
@@ -528,9 +490,6 @@ Clamscan: 'Escanear {{ .name }}'
 TaskScan: 'Escanear'
 
 # tarefa - IA
-OllamaModelPull: 'Puxar modelo Ollama {{ .name }}'
-OllamaModelSize: 'Obtenha o tamanho do modelo Ollama {{ .name }}'
-AIBenchmarkRun: "Executar benchmark de IA"
 
 # tarefa - snapshot
 Snapshot: 'Instantâneo'
@@ -668,26 +627,9 @@ MountDiskErr: 'Falha ao montar disco, {{ .err }}'
 XfsNotFound: 'Sistema de arquivos xfs não detectado instale xfsprogs primeiro'
 
 # terminal
-TerminalAIBlockedRiskyCommand: 'Comando de risco bloqueado: {{ .command }}'
-TerminalAIThinking: 'A IA está pensando...'
 TerminalOutputTruncated: '[saída truncada, mostrando apenas a saída recente]'
-TerminalAIReadyToExecute: 'Pensamento concluído, pressione Enter para executar (duração: {{ .duration }}, token: {{ .tokens }})'
-TerminalAIRequestFailed: 'Falha na solicitação de AI: {{ .err }}'
 
 # gateway de IA
-ErrAIProxyServiceNotInstalled: 'O serviço {{ .name }} não está instalado'
-ErrAIProxyModelAccountNotFound: 'Serviço de modelo {{ .id }} não encontrado'
-ErrAIProxyModelMapRequired: 'Este campo é obrigatório.'
-ErrAIProxyModelMapInvalid: 'O mapeamento de modelos deve ser um objeto JSON válido: {{ .err }}'
-ErrAIProxyModelMapEmpty: 'O mapeamento de modelos não pode estar vazio'
-ErrAIProxyModelMapEmptyExternalModel: 'O mapeamento de modelos contém um modelo solicitado vazio'
-ErrAIProxyModelMapEmptyUpstreamModel: 'O modelo upstream de {{ .model }} não pode estar vazio'
-AIProxyUserFallback: 'Usuário excluído (ID: {{ .id }})'
-AIProviderBailian: 'Alibaba Cloud Model Studio'
-AIProviderBailianCodingPlan: 'Alibaba Cloud Model Studio Coding Plan'
-AIProviderArk: 'Volcengine Ark'
-AIProviderArkCodingPlan: 'Volcengine Ark Coding Plan'
-AIProvider1PanelGateway: 'Gateway de IA do 1Panel'
 
 # Firewall
 ErrDockerIptablesChainUnavailable: 'A cadeia DOCKER-USER do Docker não foi encontrada. Reinicie o Docker e tente novamente'

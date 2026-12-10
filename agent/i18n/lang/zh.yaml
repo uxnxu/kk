@@ -1,7 +1,5 @@
 # 基础错误
 ErrInvalidParams: "参数错误: {{ .detail }}"
-ErrMcpGatewayArgsParse: "MCP 自定义参数格式错误"
-ErrMcpGatewayArgsConflict: "参数 {{ .name }} 由 1Panel 管理，不能在自定义参数中设置"
 ErrTokenParse: "Token 错误: {{ .detail }}"
 ErrInitialPassword: "原密码错误"
 ErrInternalServer: "服务错误: {{ .detail }}"
@@ -15,11 +13,6 @@ LogExportRetentionInvalid: "导出记录保留天数必须在 1 到 30 天之间
 ErrSystemLogKeywordFilterUnsupported: "当前系统版本不支持系统日志关键词过滤（需要 systemd 237 或更高版本）"
 ErrStructTransform: "类型转换失败: {{ .err }}"
 ErrNotSupportType: "不支持当前类型: {{ .name }}"
-
-# 文件 AI
-ErrFileAINotEnabled: "生成 AI 总结需在文件管理中启用并保存文件 AI 账号。关闭 AI 时仍可使用纯内容检索。"
-ErrFileAISearchBadPattern: "搜索条件无效（正则或全词匹配）: {{ .detail }}"
-FileAISearchEmptyDir: "当前目录下没有可列出的文件或文件夹（或均被过滤）。"
 
 # 远程下载
 ErrWgetRemoteFailed: "远程下载地址无效或无法访问：{{ .detail }}"
@@ -69,35 +62,6 @@ ErrGroupIsInWebsiteUse: "分组正在被其他网站使用，无法删除"
 Decrypt: "解密"
 
 # 智能体
-ErrAgentAccountBound: "该账号已绑定智能体，无法删除"
-ErrTerminalAIAccountInUse: "该模型服务正被终端 AI 使用，请在终端 AI 设置中更换账号或关闭终端 AI 后重试"
-ErrFileAIAccountInUse: "该模型服务正被文件管理 AI 使用，请在文件管理 AI 设置中更换账号或关闭文件管理 AI 后重试"
-ErrAgentAccountUnavailable: "账号连接信息不可用: {{ .err }}"
-ErrAgentProviderNotSupported: "不支持该智能体提供商"
-ErrAgentAccountRequired: "请选择智能体账号后重试"
-ErrAgentAccountNotVerified: "账号未通过验证"
-ErrAgentAccountModelsRequired: "请至少配置一个模型"
-ErrAgentAccountSingleInitialModel: '当前提供商最多配置一个模型'
-ErrAgentModelNotInAccount: "所选模型未配置在当前账号中"
-ErrAgentVerifyModelInUse: "该模型正用于验证账号，请先选择其他验证模型后再删除"
-ErrAgentFallbackModelDuplicate: "备用模型不能重复"
-ErrAgentFallbackModelPrimary: "备用模型不能与主模型相同"
-ErrAgentModelInUse: "仍有智能体正在使用该模型: {{ .name }}"
-ErrAgentBaseURLRequired: "Base URL 不能为空"
-ErrAgentApiKeyRequired: "API Key 不能为空"
-ErrAgentComposeRequired: "自定义编排内容不能为空"
-ErrAgentIDRequired: "智能体 ID 不能为空"
-ErrAgentAccountIDRequired: "账号 ID 不能为空"
-ErrAgentLimitReached: "社区版最多支持创建 {{ .max }} 个智能体，升级至商业版无数量限制"
-ErrAgentWebsiteBound: "该智能体已关联网站"
-ErrAgentWebsiteTypeUnsupported: "只能关联反向代理或静态网站"
-ErrAgentWebsiteInUse: "该网站已被其他智能体关联"
-ErrAgentWebsiteUnbindUnsupported: "一键部署网站不支持手动解绑"
-ErrQwenPawAuthRequest: "QwenPaw 认证信息更新失败: {{ .err }}"
-ErrQwenPawAuthOutOfSync: "QwenPaw 当前凭据与 1Panel 记录不一致，请先重置 QwenPaw 密码或恢复应用 .env 中的凭据"
-ErrQwenPawAuthDisabled: "QwenPaw 尚未启用登录认证"
-ErrHermesPairingCodeUnavailable: "配对码在 hermes 中暂时不存在，可能是由于网络原因，请稍后尝试"
-ErrHermesFeishuGroupAllowlistRequiresAllowlist: "飞书群组策略为白名单时，私聊策略不能为配对码"
 
 # 备份与告警配置
 Localhost: '本机'
@@ -139,10 +103,6 @@ ErrComposeProjectNameParse: "解析 Docker Compose 配置输出中的项目名�
 ErrComposeProjectNameEmpty: "无法从 Docker Compose 配置或文件父目录中推导出项目名称，请填写名称后重试"
 ErrComposeNameInvalid: "Compose 项目名称格式错误：必须以小写字母或数字开头，仅支持小写字母、数字、- 和 _，长度为 1-256 个字符"
 ErrAppVersionUnavailable: "当前应用版本已从远程服务下架，请选择其他版本后重试"
-ErrVllmGB10ProOnly: "该 vLLM 版本仅支持 1Panel 专业版"
-ErrAIGatewayDatabaseTypeMismatch: 'AI 网关只能在相同数据库类型（SQLite 或 PostgreSQL）之间升级。'
-ErrAIGatewayRecoverDatabaseTypeMismatch: 'AI 网关备份与目标应用的数据库类型（SQLite 或 PostgreSQL）必须一致，无法跨数据库类型恢复。'
-ErrHermesUpgradeVersion: 'Hermes Agent 只能升级到可识别且符合跨版本升级设置的更新版本。如需恢复旧版本，请使用备份恢复。'
 ErrAppWarn: "状态异常，请查看日志"
 ErrAppParamKey: "参数 {{ .name }} 字段异常"
 ErrAppUpgrade: "应用 {{ .name }} 升级失败 {{ .err }}"
@@ -527,11 +487,6 @@ FileConvert: "文件格式转换"
 Clamscan: "扫描 {{ .name }}"
 TaskScan: "扫描"
 
-# 任务 - AI
-OllamaModelPull: "拉取 Ollama 模型 {{ .name }}"
-OllamaModelSize: "获取 Ollama 模型 {{ .name }} 大小"
-AIBenchmarkRun: "执行 AI 基准测试"
-
 # 任务 - 快照
 Snapshot: "快照"
 SnapDBInfo: "写入 1Panel 数据库信息"
@@ -668,26 +623,7 @@ MountDiskErr: "挂载磁盘失败，{{ .err }}"
 XfsNotFound: "未检测到 xfs 文件系统，请先安装 xfsprogs"
 
 # 终端
-TerminalAIBlockedRiskyCommand: "已拦截风险命令：{{ .command }}"
-TerminalAIThinking: "AI 正在思考..."
 TerminalOutputTruncated: "[输出已截断，仅显示最近输出]"
-TerminalAIReadyToExecute: "思考完成，请回车执行（耗时 {{ .duration }}，token：{{ .tokens }}）"
-TerminalAIRequestFailed: "AI 请求失败：{{ .err }}"
-
-# AI 网关
-ErrAIProxyServiceNotInstalled: "{{ .name }} 服务未安装"
-ErrAIProxyModelAccountNotFound: "模型服务 {{ .id }} 不存在"
-ErrAIProxyModelMapRequired: "请填写必填项"
-ErrAIProxyModelMapInvalid: "模型映射必须是合法的 JSON 对象：{{ .err }}"
-ErrAIProxyModelMapEmpty: "模型映射不能为空"
-ErrAIProxyModelMapEmptyExternalModel: "模型映射中存在空的请求模型"
-ErrAIProxyModelMapEmptyUpstreamModel: "模型 {{ .model }} 的上游模型不能为空"
-AIProxyUserFallback: "已删除用户 (ID: {{ .id }})"
-AIProviderBailian: "阿里云百炼"
-AIProviderBailianCodingPlan: "阿里云百炼 Coding Plan"
-AIProviderArk: "火山方舟"
-AIProviderArkCodingPlan: "火山方舟 Coding Plan"
-AIProvider1PanelGateway: '1Panel AI 网关'
 
 # 防火墙
 ErrDockerIptablesChainUnavailable: "未检测到 Docker 的 DOCKER-USER 链，请重启 Docker 后重试"

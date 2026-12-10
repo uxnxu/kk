@@ -773,124 +773,6 @@ const message = {
             'The default access address is the host IP. To modify it, go to the "Default Access Address" configuration item in the panel settings page.',
         localIP: 'Local IP',
     },
-    benchmarkPlan: {
-        logAutoRefresh: 'Auto refresh',
-        logWindowHelp: 'Only recent log output is shown. Download the selected log file for its full contents.',
-        prefixTokens: 'Prefix tokens',
-        seed: 'Random seed',
-        report: 'Report',
-        prepareTimeoutHelp: 'Preparation time limit, excluded from the overall timeout.',
-        pointTimeoutHelp:
-            'Separate timer per point, including startup, warmups and all requests; capped by the remaining overall time.',
-        totalTimeoutHelp: 'Starts after preparation, covers all points and intervals, and stops the test on timeout.',
-        concurrencyLevels: 'Concurrency levels',
-        concurrencyHelp:
-            'Levels run sequentially. Each value limits the number of requests in progress at the same time.',
-        requestCountMode: 'Request count',
-        fixedRequestMode: 'Fixed requests per level',
-        scaledRequestMode: 'Calculate from concurrency',
-        requestsPerPoint: 'Requests per level',
-        requestCountFormula:
-            'Per level: fixed value, or max(concurrency × multiplier, minimum requests). Scenario total: sum across levels × trials, excluding warmups.',
-        controlLog: 'Preparation and control log',
-        executionLog: 'Execution log',
-        pointLog: 'Point #{0} · {1} · Execution log',
-        archivedLog: '{0} (archive {1})',
-        tokenLengths: 'Input / output tokens',
-        kind: 'Result category',
-        kindServe: 'serve (regular tests)',
-        kindPD: 'pd (Prefill/Decode probes)',
-        saveDetailed: 'Save request details',
-        saveDetailedHelp:
-            'Save per-request lengths, latencies, generated text and errors. Summary metrics remain available when disabled, reducing result file size.',
-        parameters: 'Parameters',
-        temperatureHelp:
-            'Controls output randomness. Zero usually gives more stable output; higher values increase randomness.',
-        pointTimeout: 'Per-point timeout (seconds)',
-        temperature: 'Sampling temperature',
-        requestUrl: 'API URL',
-        invalidRequestUrl:
-            'Enter a full HTTP(S) URL ending in /chat/completions or /completions, without credentials, query parameters, or fragments.',
-        requestRateHelp:
-            'Applies only to this scenario. Unlimited rate still respects concurrency limits; fractional QPS is supported.',
-        tokenizerModeHelp:
-            'Available modes depend on the vLLM version in the benchmark image. Tokenizer loading is checked during task preparation.',
-        invalidBaseUrl: 'Enter a valid HTTP(S) URL without credentials, query parameters or fragments.',
-        invalidEndpoint:
-            'Enter an endpoint path matching the selected protocol and ending in {0}, without query parameters or fragments.',
-        invalidTokenizer:
-            'Use an absolute directory or repository ID; relative paths, commas and line breaks are not supported.',
-        invalidRequestRate: 'Select unlimited or enter a finite number greater than 0; decimals are supported.',
-        invalidCaCert: 'Enter an absolute CA certificate file path on the primary node, without commas or line breaks.',
-        bodyOverride: 'Extra body cannot override {0}.',
-        invalidBody: 'Enter a valid JSON object.',
-        invalidConcurrencies: 'Provide 1–100 concurrency values, each an integer between 1 and 100000.',
-        emptyRequestCount: 'When calculating from concurrency, multiplier and minimum requests cannot both be 0.',
-        requestCountLimit: 'Calculated requests per point must not exceed 1000000.',
-        contextExceeded: 'Input tokens, output tokens and template reserve exceed the context limit.',
-        planLimit: 'Provide 1–100 scenarios with no more than 2000 expanded points.',
-
-        caCertHelp:
-            'Select a CA certificate file on the primary server to verify HTTPS services. Leave empty to use system certificates.',
-        extraBody: 'Extra request body',
-        entryKey: 'Parameter name',
-        entryValue: 'Parameter value',
-        tokenizerMode: 'Tokenizer mode',
-        requireIdle: 'Check service idle before starting',
-        requireIdleHelp:
-            'Checks /metrics once before warmup and load testing. Stops if the service is busy or its idle state cannot be verified. This does not prevent other traffic during the test.',
-        trustRemoteCode: 'Trust remote code',
-        trustRemoteCodeHelp:
-            'Allows custom tokenizer code from the model repository to run inside the benchmark container. Enable only when required and the source is trusted.',
-        tokenizerModes: { auto: 'Auto (recommended)', slow: 'Slow tokenizer', mistral: 'Mistral tokenizer' },
-        quickDescription: 'Verify connectivity and measurement with a single request.',
-        regularDescription: 'Short, medium and long workloads for routine performance testing.',
-        fullDescription:
-            'Multiple scenarios, concurrency levels and repeated runs, including long inputs and shared prefixes.',
-        customDescription: 'Start with one scenario, set its parameters and add more as needed.',
-        scenarios: 'Scenarios',
-        scenarioCount: 'Scenarios ({count} total)',
-        scenarioHelp:
-            'Each scenario defines input/output tokens, concurrency levels and request parameters. Concurrency levels are tested in sequence; each level runs for the configured number of trials, and each run creates one test point.',
-        builtIn: 'Built-in',
-        builtInHelp: 'Built-in schemes cannot be edited or deleted. Adjust a copy when creating a test.',
-        modified: 'Modified',
-
-        imageExists: 'Available locally',
-        imageNeedsPull: 'Pull required',
-        remark: 'Remarks',
-        source: 'Local service',
-        mode: 'Test plan',
-        quick: 'Quick check',
-        regular: 'Regular',
-        full: 'Full',
-        custom: 'Custom',
-        addScenario: 'Add scenario',
-        advanced: 'Advanced settings',
-        points: 'Points',
-        warmups: 'Warmup requests',
-        fixedRequests: 'Fixed requests',
-        multiplier: 'Requests per concurrency',
-        minRequests: 'Minimum requests',
-        trials: 'Trials',
-        prefixRatio: 'Shared prefix ratio',
-        totalTimeout: 'Round timeout (s)',
-        prepareTimeout: 'Preparation timeout (s)',
-        interval: 'Point interval (s)',
-        context: 'Context limit (0: unknown)',
-        reserve: 'Template token reserve',
-        storage: 'Storage limit (MiB)',
-        stopOnError: 'Stop subsequent points on error',
-        caCert: 'CA certificate path',
-        validTrials: 'Valid / total trials',
-        retry: 'Retry selected points',
-        environment: 'Environment',
-        plan: 'Frozen configuration',
-        retryHelp: 'Only selected abnormal points are retried, with the same parameters and new seeds.',
-        secretHelp: 'API keys and headers are excluded from copies. Enter them again if needed.',
-        resultHelp:
-            'Only successful runs without request anomalies enter the median and min/max summaries. P99 is the median of per-run P99 values. Cache and external traffic are uncontrolled.',
-    },
     benchmarkSettings: {
         imagePullHelp:
             'The {image} image is large and may take a while to pull, depending on your network speed. You can configure a registry mirror to speed up the pull. You can close the task dialog; the pull will continue in the background. View progress in the task center.',
@@ -1487,7 +1369,6 @@ const message = {
     monitor: {
         hostMonitor: 'Host Monitoring',
         gpuMonitor: 'GPU Monitoring',
-        vllmMonitor: 'vLLM Monitoring',
         globalFilter: 'Global Filter',
         enableMonitor: 'Monitoring Status',
         storeDays: 'Retention Days',
@@ -1644,18 +1525,6 @@ const message = {
         cursorBar: 'Bar',
         scrollback: 'Scrollback',
         scrollSensitivity: 'Scroll Sensitivity',
-        aiAssistant: 'AI Assistant',
-        aiAccountHelper:
-            'Use the selected model service to generate and fill commands. For local models like Ollama and vLLM, use a custom model service.',
-        aiPrefix: 'Trigger Prefix',
-        aiPrefixHelper:
-            'Enter "prefix + space" and press Enter to trigger AI command generation, for example: {0} help me check disk usage.',
-        aiRiskCommands: 'Risk Command Interception',
-        aiRiskCommandsHelper:
-            'Configure risky commands to intercept, one per line. When matched, generation will be blocked and filled back as comments.',
-        aiSummary: 'When a line starts with the {0} prefix and you press Enter, AI command generation is triggered.',
-        aiPrefixAsciiVisible:
-            'Only ASCII visible characters are supported. Spaces, CJK characters, and full-width symbols are not allowed.',
         saveHelper: 'Are you sure you want to save the current terminal configuration?',
     },
     toolbox: {
@@ -1824,9 +1693,7 @@ const message = {
         resource: 'Resource',
         detail: {
             dashboard: 'Overview',
-            ai: 'AI',
             skills_hub: 'Skills Repository',
-            ai_proxy: 'AI Proxy',
             ai_benchmark: 'Benchmark',
             groups: 'Group',
             hosts: 'Host',
@@ -1875,77 +1742,6 @@ const message = {
         dir: 'Folder',
         fileName: 'File name',
         search: 'Search',
-        aiSearch: 'AI search',
-        aiSearchTitle: 'AI search',
-        aiSearchHint:
-            'Search inside file contents line-by-line. Use the buttons on the search row and Advanced options below. When file AI is enabled and saved, a model can also return a Markdown summary.',
-        aiSearchAccountTitle: 'AI account',
-        aiSearchAccountIntro: 'Pick an agent account for the optional summary and click save after changes.',
-        aiSearchAccountEnable: 'Enable file AI search',
-        aiSearchSaveAccount: 'Save account',
-        aiSearchSectionQuery: 'Search',
-        aiSearchSectionConditions: 'Search criteria',
-        aiSearchResultsSection: 'Results',
-        aiSearchContentLabel: 'Search',
-        aiSearchDirLabel: 'Directory',
-        aiSearchExtLabel: 'Extensions',
-        aiSearchModifiedPreset: 'Modified',
-        aiSearchSizePresetLabel: 'File size',
-        aiSearchTimeAny: 'Any time',
-        aiSearchTime3h: 'Last 3 hours',
-        aiSearchTime1d: 'Last 1 day',
-        aiSearchTime7d: 'Last 7 days',
-        aiSearchTime30d: 'Last 30 days',
-        aiSearchTimeCustom: 'Custom range',
-        aiSearchSizeAny: 'Any size',
-        aiSearchSize0_10mb: '0 ~ 10 MB',
-        aiSearchSize10_100mb: '10 MB ~ 100 MB',
-        aiSearchSize100_1gb: '100 MB ~ 1 GB',
-        aiSearchSizeGte1gb: '≥ 1 GB',
-        aiSearchSizeCustom: 'Custom (bytes)',
-        aiSearchPlaceholder: 'Keywords or a short question, e.g. files related to logs',
-        aiSearchContainSub: 'Recursive',
-        aiSearchMaxItems: 'Cap on paths/files included in search (directory listing, 1–2000)',
-        aiSearchRun: 'Analyze',
-        aiSearchTruncated: 'Too many entries; only part of the listing was sent. Results may be incomplete.',
-        aiSearchPreFiltered: 'Paths were pre-filtered by keyword to reduce the set sent to the model.',
-        aiSearchMeta: 'Items analyzed: {0} | Duration {1} | Tokens {2}',
-        aiSearchQueryRequired: 'Enter keywords or a short description',
-        aiSearchContentHits: 'Content matches',
-        aiSearchContentScanMeta: 'Content scan: {0} file(s) read (per your search options; limits apply).',
-        aiSearchNoLineHits:
-            'No lines matched your search in scanned text files. The summary above may still reflect path names and metadata.',
-        aiSearchHitsTruncated: 'Some files were not scanned or the hit list was truncated by limits.',
-        aiSearchHitFiles: 'Files with matches',
-        aiSearchHitLines: 'Matching lines',
-        aiSearchOpenFile: 'Open in editor',
-        aiSearchOpenAtLine: 'Open at this line',
-        aiSearchGrepOnlyHint:
-            'File AI is off: only deterministic content search runs—no model. Enable an AI account above for summaries. The search row and options below still apply.',
-        aiSearchMatchCase: 'Case sensitive',
-        aiSearchWholeWord: 'Whole word (ASCII word boundaries)',
-        aiSearchUseRegex: 'Regular expression (RE2 syntax)',
-        aiSearchExtensions: 'File extensions (comma-separated, e.g. go,ts,md)',
-        aiSearchMinSize: 'Min file size (bytes, 0 = no limit)',
-        aiSearchMaxSize: 'Max file size (bytes, 0 = no limit)',
-        aiSearchSectionAdvanced: 'Advanced options',
-        aiSearchLimitMaxItems: 'Total files to search (cap)',
-        aiSearchLimitMaxScan: 'Files to scan',
-        aiSearchLimitMaxBytes: 'Per-file read cap (content scan)',
-        aiSearchLimitHitsPerFile: 'Hits per file',
-        aiSearchLimitTotalHits: 'Total hits cap',
-        aiSearchLimitUnitEntries: 'entries',
-        aiSearchLimitUnitFiles: 'files',
-        aiSearchLimitUnitBytes: 'B',
-        aiSearchLimitUnitLines: 'lines',
-        aiSearchMaxScanFiles: 'Max files to scan for content',
-        aiSearchMaxFileBytes:
-            'Max bytes read from each file during content scanning. Unlike the size filter above (on-disk size decides listing), this caps how much is read for matching.',
-        aiSearchMaxHitsPerFile: 'Max hits per file',
-        aiSearchMaxTotalHits: 'Max total hits',
-        aiSearchGrepMetaContent:
-            'Content scan: {0} total entries listed, {1} text file(s) read (current filters; size/count limits apply). Duration {2}',
-        aiSearchAdvancedResetDefaults: 'Reset to defaults',
         mode: 'Permissions',
         editPermissions: 'Edit permissions',
         owner: 'Owner',
@@ -2843,9 +2639,6 @@ const message = {
         fileExchange: 'Upgrade to Commercial Edition to transfer files quickly between servers.',
         app: 'Upgrade to Commercial Edition to view service details, anomaly monitoring, and more in the mobile app.',
         cluster: 'Upgrade to Commercial Edition to manage MySQL/Postgres/Redis primary-replica clusters.',
-        vllm: 'Upgrade to the commercial edition to deploy vLLM instances, monitor services, view logs, and manage daily operations in one place.',
-        'model-downloader':
-            'Upgrade to the commercial edition to browse featured models, manage downloads, reuse vLLM Recipes, and configure download sources and access credentials.',
     },
     clean: {
         scan: 'Start scanning',
@@ -2987,12 +2780,6 @@ const message = {
         reload: 'Reload',
         upgradeWarn:
             'Upgrading the application will replace the docker-compose.yml file. If there are any changes, you can click to view the file comparison',
-        openclawHttpsUpgradeNoticeTitle:
-            'Note: The following instructions apply only when upgrading OpenClaw from versions 2026.3.13 through 2026.3.22 to 2026.3.23 or later:',
-        openclawHttpsUpgradeNoticeItem1:
-            'After upgrading, agent access reverts to HTTP. Go to Configuration -> Settings -> Security and verify the access address.',
-        openclawHttpsUpgradeNoticeItem2:
-            'If you previously used a reverse proxy site, change the proxy target to http://IP:Port.',
         newVersion: 'New version',
         oldVersion: 'Current version',
         composeDiff: 'File comparison',
@@ -4114,7 +3901,6 @@ const message = {
         expiresProAlert:
             'Friendly reminder: Your Pro Edition license will expire in {0} days, and all Pro Edition features will no longer be accessible. Please renew promptly to ensure continued usage.',
         menu: 'Pro',
-        upage: 'AI Website Builder',
         proAlert: 'Upgrade to Commercial Edition to use this feature',
         opsReport: {
             name: 'Ops Report',
@@ -4725,8 +4511,6 @@ const message = {
                 'Node Admin permissions on the master node are elevated. Assign them carefully based on actual management needs.',
             permissionLinkageTip:
                 'Related permissions are selected automatically when dependencies exist; after manual removal, some features may show "Current user has no permission".',
-            allViewPermissionHelper: 'Grants all view permissions for AI Gateway.',
-            apiKeyViewPermissionHelper: 'Only allows viewing AI Gateway API Keys.',
             masterOnlyPermission: 'Master Node Permission',
             masterOnlyPermissionHelper: 'This permission only takes effect on the master node.',
             view: 'View',
@@ -5990,27 +5774,6 @@ const message = {
             clusterTitle3: 'Replication Status',
             clusterContent3:
                 'Displays master-slave replication status and delay information, assisting in troubleshooting synchronization issues',
-            vllmTitle1: 'Model Deployment',
-            vllmContent1:
-                'Select a model directory and container image, configure GPUs, ports, and startup parameters, and create vLLM instances.',
-            vllmTitle2: 'Service Monitoring',
-            vllmContent2:
-                'View instance status, request counts, throughput, and latency to monitor model service performance.',
-            vllmTitle3: 'Daily Operations',
-            vllmContent3:
-                'Start, stop, restart, and delete instances, view logs, open terminals, and track operation tasks.',
-            modelDownloaderTitle1: 'Featured Models',
-            modelDownloaderContent1:
-                'Browse featured models, filter by family and weight provider, view model details, and start downloads.',
-            modelDownloaderTitle2: 'Model Downloads',
-            modelDownloaderContent2:
-                'Download models from Hugging Face and ModelScope, track progress, cancel or retry tasks, and manage local files.',
-            modelDownloaderTitle3: 'vLLM Recipes',
-            modelDownloaderContent3:
-                'Browse and sync official Recipes, manage custom recipes, match models, and reuse deployment parameters.',
-            modelDownloaderTitle4: 'Configuration',
-            modelDownloaderContent4:
-                'Configure the model download directory, source endpoints, access tokens, and automatic featured model synchronization.',
         },
         node: {
             master: 'Main Node',

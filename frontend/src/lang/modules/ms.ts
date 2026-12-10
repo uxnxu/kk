@@ -781,127 +781,6 @@ const message = {
             'Alamat akses lalai ialah IP hos. Untuk mengubahnya, pergi ke item konfigurasi "Alamat Akses Lalai" pada halaman tetapan panel.',
         localIP: 'IP Tempatan',
     },
-    benchmarkPlan: {
-        logAutoRefresh: 'Muat semula automatik',
-        logWindowHelp: 'Hanya log terkini dipaparkan. Muat turun fail log yang dipilih untuk melihat kandungan penuh.',
-        prefixTokens: 'Token awalan',
-        seed: 'Benih rawak',
-        report: 'Laporan',
-        prepareTimeoutHelp: 'Had masa persediaan, tidak termasuk had masa keseluruhan.',
-        pointTimeoutHelp:
-            'Pemasa berasingan setiap titik, termasuk permulaan, pemanasan dan semua permintaan; dihadkan oleh baki masa keseluruhan.',
-        totalTimeoutHelp:
-            'Bermula selepas persediaan, meliputi semua titik dan sela. Ujian berhenti apabila tamat masa.',
-        concurrencyLevels: 'Tahap keserentakan',
-        concurrencyHelp:
-            'Tahap diuji mengikut urutan. Setiap nilai mengehadkan bilangan permintaan yang berjalan serentak.',
-        requestCountMode: 'Tetapan bilangan permintaan',
-        fixedRequestMode: 'Permintaan tetap setiap tahap',
-        scaledRequestMode: 'Kira mengikut keserentakan',
-        requestsPerPoint: 'Permintaan setiap tahap',
-        requestCountFormula:
-            'Setiap tahap: nilai tetap atau max(keserentakan × pengganda, permintaan minimum). Jumlah senario: jumlah semua tahap × ulangan, tidak termasuk pemanasan.',
-        controlLog: 'Log persediaan dan kawalan',
-        executionLog: 'Log pelaksanaan',
-        pointLog: 'Titik #{0} · {1} · Log pelaksanaan',
-        archivedLog: '{0} (arkib {1})',
-        tokenLengths: 'Token input / output',
-        kind: 'Kategori hasil',
-        kindServe: 'serve (ujian biasa)',
-        kindPD: 'pd (pengukuran Prefill/Decode)',
-        saveDetailed: 'Simpan butiran permintaan',
-        saveDetailedHelp:
-            'Simpan panjang, kependaman, teks yang dijana dan ralat bagi setiap permintaan. Metrik ringkasan dikekalkan apabila dimatikan, sekali gus mengurangkan saiz fail hasil.',
-        parameters: 'Parameter',
-        temperatureHelp:
-            'Mengawal kerawakan output. Sifar biasanya memberikan output yang lebih stabil; nilai lebih tinggi meningkatkan kerawakan.',
-        pointTimeout: 'Had masa setiap titik (saat)',
-        temperature: 'Suhu pensampelan',
-        requestUrl: 'URL API',
-        invalidRequestUrl:
-            'Masukkan URL HTTP(S) penuh yang berakhir dengan /chat/completions atau /completions, tanpa kelayakan log masuk, parameter pertanyaan atau fragmen.',
-        requestRateHelp:
-            'Terpakai hanya pada senario ini. Kadar tanpa had masih mematuhi had keserentakan; QPS perpuluhan disokong.',
-        tokenizerModeHelp:
-            'Mod yang tersedia bergantung pada versi vLLM dalam imej penanda aras. Pemuatan pentoken disemak semasa penyediaan tugas.',
-        invalidBaseUrl: 'Masukkan URL HTTP(S) yang sah tanpa kelayakan, pertanyaan atau fragmen.',
-        invalidEndpoint:
-            'Masukkan laluan yang sepadan dengan protokol dipilih dan berakhir dengan {0}, tanpa parameter pertanyaan atau fragmen.',
-        invalidTokenizer:
-            'Gunakan direktori mutlak atau ID repositori; laluan relatif, koma dan baris baharu tidak disokong.',
-        invalidRequestRate:
-            'Pilih tanpa had atau masukkan nombor terhingga lebih besar daripada 0; perpuluhan disokong.',
-        invalidCaCert: 'Masukkan laluan mutlak sijil CA pada nod utama tanpa koma atau baris baharu.',
-        bodyOverride: 'Badan tambahan tidak boleh menimpa {0}.',
-        invalidBody: 'Masukkan objek JSON yang sah.',
-        invalidConcurrencies: 'Berikan 1–100 nilai serentak, setiap satu integer antara 1 dan 100000.',
-        emptyRequestCount:
-            'Apabila mengira mengikut keserentakan, pengganda dan permintaan minimum tidak boleh kedua-duanya 0.',
-        requestCountLimit: 'Permintaan yang dikira bagi setiap titik tidak boleh melebihi 1000000.',
-        contextExceeded: 'Jumlah token input, output dan rizab templat melebihi had konteks.',
-        planLimit: 'Berikan 1–100 senario dengan tidak lebih daripada 2000 titik.',
-
-        caCertHelp:
-            'Pilih sijil CA pada pelayan utama untuk mengesahkan perkhidmatan HTTPS. Biarkan kosong untuk menggunakan sijil sistem.',
-        extraBody: 'Badan permintaan tambahan',
-        entryKey: 'Nama parameter',
-        entryValue: 'Nilai parameter',
-        tokenizerMode: 'Mod pentoken',
-        requireIdle: 'Semak sama ada perkhidmatan melahu sebelum bermula',
-        requireIdleHelp:
-            'Menyemak /metrics sekali sebelum pemanasan dan ujian beban. Berhenti jika perkhidmatan sibuk atau keadaan melahu tidak dapat disahkan. Ini tidak menghalang trafik lain semasa ujian.',
-        trustRemoteCode: 'Percayai kod jauh',
-        trustRemoteCodeHelp:
-            'Membenarkan kod pentoken tersuai daripada repositori model dijalankan dalam bekas penanda aras. Aktifkan hanya jika diperlukan dan sumber dipercayai.',
-        tokenizerModes: { auto: 'Automatik (disyorkan)', slow: 'Pentoken perlahan', mistral: 'Pentoken Mistral' },
-        quickDescription: 'Sahkan sambungan dan pengukuran dengan satu permintaan.',
-        regularDescription: 'Beban pendek, sederhana dan panjang untuk ujian prestasi rutin.',
-        fullDescription:
-            'Pelbagai senario, tahap keserentakan dan ulangan, termasuk input panjang dan awalan dikongsi.',
-        customDescription: 'Mulakan dengan satu senario, tetapkan parameternya dan tambah lagi mengikut keperluan.',
-        scenarios: 'Senario',
-        scenarioCount: 'Senario ({count} keseluruhan)',
-        scenarioHelp:
-            'Setiap senario menentukan token input/output, tahap keserentakan dan parameter permintaan. Tahap keserentakan diuji mengikut urutan; setiap tahap dijalankan mengikut bilangan ulangan yang ditetapkan, dan setiap larian menghasilkan satu titik pengukuran.',
-        builtIn: 'Terbina dalam',
-        builtInHelp: 'Pelan terbina dalam tidak boleh disunting atau dipadam. Laraskan salinan semasa mencipta ujian.',
-        modified: 'Diubah suai',
-
-        imageExists: 'Tersedia secara setempat',
-        imageNeedsPull: 'Perlu dimuat turun',
-        remark: 'Catatan',
-        source: 'Perkhidmatan setempat',
-        mode: 'Pelan ujian',
-        quick: 'Semakan pantas',
-        regular: 'Biasa',
-        full: 'Penuh',
-        custom: 'Tersuai',
-        addScenario: 'Tambah senario',
-        advanced: 'Tetapan lanjutan',
-        points: 'Titik',
-        warmups: 'Permintaan pemanasan',
-        fixedRequests: 'Permintaan tetap',
-        multiplier: 'Permintaan bagi keserentakan',
-        minRequests: 'Permintaan minimum',
-        trials: 'Ulangan',
-        prefixRatio: 'Nisbah awalan dikongsi',
-        totalTimeout: 'Had masa pusingan (s)',
-        prepareTimeout: 'Had masa persediaan (s)',
-        interval: 'Sela titik (s)',
-        context: 'Had konteks (0: tidak diketahui)',
-        reserve: 'Token simpanan templat',
-        storage: 'Had storan (MiB)',
-        stopOnError: 'Hentikan titik seterusnya jika ralat',
-        caCert: 'Laluan sijil CA',
-        validTrials: 'Sah / jumlah ulangan',
-        retry: 'Ulang titik terpilih',
-        environment: 'Persekitaran',
-        plan: 'Konfigurasi dibekukan',
-        retryHelp: 'Hanya titik bermasalah yang dipilih diulang, dengan parameter sama dan benih baharu.',
-        secretHelp: 'Salinan tidak mengandungi kunci API atau pengepala. Masukkan semula jika perlu.',
-        resultHelp:
-            'Median dan minimum/maksimum hanya melibatkan ujian berjaya tanpa anomali permintaan. P99 ialah median P99 setiap ujian. Cache dan trafik luaran tidak dikawal.',
-    },
     benchmarkSettings: {
         imagePullHelp:
             'Imej {image} besar dan mungkin mengambil masa yang lama untuk dimuat turun, bergantung pada kelajuan rangkaian. Anda boleh mengkonfigurasi cermin registri untuk mempercepat muat turun. Anda boleh menutup dialog tugas; muat turun akan diteruskan di latar belakang. Lihat kemajuan di pusat tugas.',
@@ -1514,7 +1393,6 @@ const message = {
     monitor: {
         hostMonitor: 'Pemantauan Hos',
         gpuMonitor: 'Pemantauan GPU',
-        vllmMonitor: 'Pemantauan vLLM',
         globalFilter: 'Penapis Global',
         enableMonitor: 'Status Pemantauan',
         storeDays: 'Hari Penyimpanan',
@@ -1674,19 +1552,6 @@ const message = {
         cursorBar: 'Bar',
         scrollback: 'Skrol balik',
         scrollSensitivity: 'Kepekaan skrol',
-        aiAssistant: 'Pembantu AI',
-        aiAccountHelper:
-            'Gunakan perkhidmatan model yang dipilih untuk menjana dan mengisi arahan. Untuk model tempatan seperti Ollama dan vLLM, gunakan perkhidmatan model tersuai.',
-        aiPrefix: 'Awalan pencetus',
-        aiPrefixHelper:
-            'Masukkan "awalan + ruang" dan tekan Enter untuk mencetuskan penjanaan arahan AI, contohnya: {0} bantu saya semak maklumat cakera.',
-        aiRiskCommands: 'Pencegatan arahan berisiko',
-        aiRiskCommandsHelper:
-            'Konfigurasikan arahan berisiko yang perlu dipintas, satu bagi setiap baris. Apabila sepadan, penjanaan akan disekat dan diisi semula sebagai komen.',
-        aiSummary:
-            'Apabila baris bermula dengan awalan {0} dan anda menekan Enter, penjanaan arahan AI akan dicetuskan.',
-        aiPrefixAsciiVisible:
-            'Hanya aksara ASCII yang kelihatan disokong. Ruang, aksara CJK dan simbol lebar penuh tidak dibenarkan.',
         saveHelper: 'Adakah anda pasti mahu menyimpan konfigurasi terminal semasa?',
     },
     toolbox: {
@@ -1862,9 +1727,7 @@ const message = {
         resource: 'Sumber',
         detail: {
             dashboard: 'Overview',
-            ai: 'AI',
             skills_hub: 'Repositori Skills',
-            ai_proxy: 'Proksi AI',
             ai_benchmark: 'Penanda Aras',
             groups: 'Kumpulan',
             hosts: 'Hos',
@@ -1928,77 +1791,6 @@ const message = {
         linkFile: 'Pautan lembut',
         shareList: 'Senarai kongsi',
         fileTools: 'Alat fail',
-        aiSearchHitLines: 'Baris padanan',
-        aiSearch: 'Carian AI',
-        aiSearchTitle: 'Carian AI',
-        aiSearchHint:
-            'Cari kandungan fail baris demi baris. Gunakan butang di sebelah kanan baris carian dan "Syarat lanjutan" di bawah. Apabila akaun AI diaktifkan dan disimpan, ringkasan Markdown juga boleh dijana.',
-        aiSearchAccountTitle: 'Akaun AI',
-        aiSearchAccountIntro:
-            'Pilih perkhidmatan model besar untuk menjana ringkasan, kemudian simpan selepas perubahan.',
-        aiSearchAccountEnable: 'Dayakan carian AI fail',
-        aiSearchSaveAccount: 'Simpan konfigurasi akaun',
-        aiSearchSectionQuery: 'Carian',
-        aiSearchSectionConditions: 'Syarat carian',
-        aiSearchResultsSection: 'Hasil analisis',
-        aiSearchContentLabel: 'Kandungan carian',
-        aiSearchDirLabel: 'Direktori',
-        aiSearchExtLabel: 'Sambungan fail',
-        aiSearchModifiedPreset: 'Masa diubah',
-        aiSearchSizePresetLabel: 'Saiz fail',
-        aiSearchTimeAny: 'Bila-bila masa',
-        aiSearchTime3h: '3 jam terakhir',
-        aiSearchTime1d: '1 hari terakhir',
-        aiSearchTime7d: '7 hari terakhir',
-        aiSearchTime30d: '30 hari terakhir',
-        aiSearchTimeCustom: 'Tersuai',
-        aiSearchSizeAny: 'Tiada had saiz',
-        aiSearchSize0_10mb: '0 ~ 10 MB',
-        aiSearchSize10_100mb: '10 MB ~ 100 MB',
-        aiSearchSize100_1gb: '100 MB ~ 1 GB',
-        aiSearchSizeGte1gb: '≥ 1 GB',
-        aiSearchSizeCustom: 'Tersuai (bait)',
-        aiSearchPlaceholder: 'Masukkan kandungan carian',
-        aiSearchContainSub: 'Subfolder',
-        aiSearchMaxItems: 'Had maksimum laluan/fail yang terlibat dalam carian (enumerasi direktori, 1–2000)',
-        aiSearchRun: 'Mula analisis',
-        aiSearchTruncated: 'Terlalu banyak item direktori, hanya sebahagian senarai disertakan.',
-        aiSearchPreFiltered: 'Laluan relatif telah ditapis awal mengikut kata kunci.',
-        aiSearchMeta: 'Item untuk analisis: {0} | Tempoh {1} | Token {2}',
-        aiSearchQueryRequired: 'Masukkan penerangan carian atau kata kunci',
-        aiSearchContentHits: 'Padanan kandungan',
-        aiSearchContentScanMeta: 'Imbasan kandungan: {0} fail teks dibaca.',
-        aiSearchNoLineHits: 'Tiada baris yang sepadan ditemui dalam fail teks yang telah diimbas.',
-        aiSearchHitsTruncated: 'Sebahagian fail tidak diimbas atau senarai padanan dipotong oleh had.',
-        aiSearchHitFiles: 'Fail yang sepadan',
-        aiSearchOpenFile: 'Buka dalam editor',
-        aiSearchOpenAtLine: 'Buka dan pergi ke baris ini',
-        aiSearchGrepOnlyHint:
-            'AI fail belum diaktifkan: hanya carian kandungan deterministik dijalankan, tanpa model. Dayakan dan simpan akaun AI di atas untuk mendapatkan ringkasan. Baris carian dan pilihan di bawah masih berfungsi.',
-        aiSearchMatchCase: 'Peka huruf besar/kecil',
-        aiSearchWholeWord: 'Padanan keseluruhan perkataan (sempadan perkataan Inggeris \\b)',
-        aiSearchUseRegex: 'Ungkapan regular (sintaks Go RE2)',
-        aiSearchExtensions: 'Sambungan fail (dipisahkan koma, contohnya go,ts,md)',
-        aiSearchMinSize: 'Saiz fail minimum (bait, 0 = tiada had)',
-        aiSearchMaxSize: 'Saiz fail maksimum (bait, 0 = tiada had)',
-        aiSearchSectionAdvanced: 'Syarat lanjutan',
-        aiSearchLimitMaxItems: 'Jumlah fail carian',
-        aiSearchLimitMaxScan: 'Jumlah fail untuk imbasan kandungan',
-        aiSearchLimitMaxBytes: 'Had baca kandungan setiap fail',
-        aiSearchLimitHitsPerFile: 'Baris padanan setiap fail',
-        aiSearchLimitTotalHits: 'Jumlah keseluruhan baris padanan',
-        aiSearchLimitUnitEntries: 'item',
-        aiSearchLimitUnitFiles: 'fail',
-        aiSearchLimitUnitBytes: 'B',
-        aiSearchLimitUnitLines: 'baris',
-        aiSearchMaxScanFiles: 'Maksimum fail untuk imbasan kandungan',
-        aiSearchMaxFileBytes:
-            'Bait maksimum yang dibaca dari setiap fail semasa imbasan kandungan. Berbeza dengan penapis saiz di atas (saiz pada cakera menentukan sama ada fail masuk senarai), ini mengehadkan jumlah bacaan sebenar untuk padanan.',
-        aiSearchMaxHitsPerFile: 'Maksimum baris padanan setiap fail',
-        aiSearchMaxTotalHits: 'Had jumlah baris padanan',
-        aiSearchGrepMetaContent:
-            'Imbasan kandungan: {0} jumlah item, {1} fail teks dibaca (mengikut syarat carian semasa; had saiz/bilangan dikenakan). Tempoh {2}',
-        aiSearchAdvancedResetDefaults: 'Pulihkan had lalai',
         zip: 'Dimampatkan',
         group: 'Kumpulan',
         path: 'Laluan',
@@ -2904,9 +2696,6 @@ const message = {
         fileExchange: 'Naik taraf ke Edisi Komersial untuk memindahkan fail dengan pantas antara pelayan.',
         app: 'Naik taraf ke Edisi Komersial untuk melihat maklumat perkhidmatan dan pemantauan anomali dalam aplikasi mudah alih.',
         cluster: 'Naik taraf ke Edisi Komersial untuk mengurus kelompok utama-replika MySQL/Postgres/Redis.',
-        vllm: 'Naik taraf kepada edisi komersial untuk menggunakan instans vLLM, memantau perkhidmatan, melihat log dan mengurus operasi harian di satu tempat.',
-        'model-downloader':
-            'Naik taraf kepada edisi komersial untuk menyemak model pilihan, mengurus muat turun, menggunakan semula vLLM Recipes serta menetapkan sumber muat turun dan kelayakan akses.',
         exceptionalHelper:
             'Pengesahan penyegerakan lesen tidak normal. Klik butang sync secara manual untuk pastikan fungsi Edisi Komersial berjalan baik. butiran: ',
         tamperHelper: 'Operasi gagal, fail atau folder mempunyai perlindungan gangguan. Sila semak dan cuba lagi!',
@@ -3047,12 +2836,6 @@ const message = {
         showLocal: 'Papar aplikasi tempatan',
         reload: 'Muat Semula',
         upgradeWarn: 'Meningkatkan aplikasi akan menggantikan fail docker-compose.yml.',
-        openclawHttpsUpgradeNoticeTitle:
-            'Nota: Arahan berikut hanya terpakai kepada pengguna yang menaik taraf OpenClaw daripada versi 2026.3.13 hingga 2026.3.22 kepada versi 2026.3.23 atau lebih baharu:',
-        openclawHttpsUpgradeNoticeItem1:
-            'Selepas naik taraf, akses ejen akan kembali menggunakan HTTP. Pergi ke Konfigurasi -> Tetapan -> Keselamatan dan semak alamat akses.',
-        openclawHttpsUpgradeNoticeItem2:
-            'Jika anda sebelum ini menggunakan laman web proksi songsang, tukar sasaran proksi kepada http://IP:Port.',
         newVersion: 'Versi baru',
         oldVersion: 'Versi semasa',
         composeDiff: 'Perbandingan fail',
@@ -4185,7 +3968,6 @@ const message = {
         expiresProAlert:
             'Peringatan mesra: Lesen Pro Edition anda akan tamat dalam {0} hari, dan semua ciri Pro Edition tidak lagi dapat diakses. Sila perbaharui segera untuk memastikan penggunaan berterusan.',
         menu: 'Pro',
-        upage: 'Pembina Laman Web AI',
         proAlert: 'Tingkatkan ke Edisi Komersial untuk menggunakan ciri ini',
         opsReport: {
             name: 'Laporan Operasi',
@@ -4801,8 +4583,6 @@ const message = {
                 'Kebenaran Pentadbir Nod pada nod utama adalah tinggi. Tetapkannya dengan berhati-hati mengikut keperluan pengurusan sebenar.',
             permissionLinkageTip:
                 'Kebenaran berkaitan akan dipilih automatik jika ada kebergantungan; selepas dialih keluar manual, sesetengah ciri mungkin memaparkan "Pengguna semasa tiada kebenaran".',
-            allViewPermissionHelper: 'Memberikan semua kebenaran paparan untuk AI Gateway.',
-            apiKeyViewPermissionHelper: 'Hanya membenarkan paparan API Key AI Gateway.',
             masterOnlyPermission: 'Kebenaran nod utama',
             masterOnlyPermissionHelper: 'Kebenaran ini hanya berkuat kuasa pada nod utama.',
             view: 'Lihat',
@@ -6090,27 +5870,6 @@ const message = {
             clusterTitle3: 'Status Replikasi',
             clusterContent3:
                 'Memaparkan status replikasi utama-hamba dan maklumat kelewatan, membantu menyelesaikan masalah sinkronisasi',
-            modelDownloaderTitle1: 'Model Pilihan',
-            modelDownloaderContent1:
-                'Semak model pilihan, tapis mengikut keluarga dan penyedia pemberat, lihat butiran model dan mulakan muat turun.',
-            modelDownloaderTitle2: 'Muat Turun Model',
-            modelDownloaderContent2:
-                'Muat turun model daripada Hugging Face dan ModelScope, pantau kemajuan, batalkan atau cuba semula tugas dan urus fail setempat.',
-            modelDownloaderTitle3: 'vLLM Recipes',
-            modelDownloaderContent3:
-                'Semak dan segerakkan Recipes rasmi, urus resipi tersuai, padankan model dan guna semula parameter penggunaan.',
-            modelDownloaderTitle4: 'Konfigurasi',
-            modelDownloaderContent4:
-                'Tetapkan direktori muat turun model, alamat sumber, token akses dan penyegerakan automatik model pilihan.',
-            vllmTitle1: 'Penggunaan Model',
-            vllmContent1:
-                'Pilih direktori model dan imej kontena, tetapkan GPU, port dan parameter permulaan, kemudian cipta instans vLLM.',
-            vllmTitle2: 'Pemantauan Perkhidmatan',
-            vllmContent2:
-                'Lihat status instans, jumlah permintaan, daya pemprosesan dan kependaman untuk memantau prestasi perkhidmatan model.',
-            vllmTitle3: 'Operasi Harian',
-            vllmContent3:
-                'Mulakan, hentikan, mulakan semula dan padam instans, lihat log, buka terminal dan jejak tugas operasi.',
         },
         node: {
             master: 'Nod Utama',
