@@ -1,0 +1,15 @@
+[Unit]
+Description=1Panel Agent Service
+After=network.target 1panel-core.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/1panel
+ExecStart=/usr/local/bin/1panel-agent
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
