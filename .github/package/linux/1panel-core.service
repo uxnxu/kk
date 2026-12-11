@@ -1,0 +1,15 @@
+[Unit]
+Description=1Panel Core Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/1panel
+ExecStart=/usr/local/bin/1panel-core
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
