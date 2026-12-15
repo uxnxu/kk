@@ -43,9 +43,9 @@ type AppOssConfig struct {
 }
 
 type AppVersion struct {
-	Version          string `json:"version"`
-	DetailId         uint   `json:"detailId"`
-	DockerCompose    string `json:"dockerCompose"`
+	Version       string `json:"version"`
+	DetailId      uint   `json:"detailId"`
+	DockerCompose string `json:"dockerCompose"`
 }
 
 type AppList struct {
@@ -107,11 +107,10 @@ type AppProperty struct {
 }
 
 type AppConfigVersion struct {
-	Name                string      `json:"name"`
-	LastModified        int         `json:"lastModified"`
-	DownloadUrl         string      `json:"downloadUrl"`
-	DownloadCallBackUrl string      `json:"downloadCallBackUrl"`
-	AppForm             interface{} `json:"additionalProperties"`
+	Name         string      `json:"name"`
+	LastModified int         `json:"lastModified"`
+	DownloadUrl  string      `json:"downloadUrl"`
+	AppForm      interface{} `json:"additionalProperties"`
 }
 
 type Tag struct {

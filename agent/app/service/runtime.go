@@ -209,6 +209,9 @@ func (r *RuntimeService) Create(create request.RuntimeCreate) (*model.Runtime, e
 	if err != nil {
 		return nil, err
 	}
+	if err := requireLocalOrCustomApp(app); err != nil {
+		return nil, err
+	}
 
 	appVersionDir := filepath.Join(app.GetAppResourcePath(), appDetail.Version)
 
@@ -261,9 +264,6 @@ func executeRuntimeCreateTask(create request.RuntimeCreate, runtime *model.Runti
 	if err := downloadApp(app, appDetail, nil, taskItem.Logger); err != nil {
 		return markRuntimeCreateFailed(runtime, err)
 	}
-	go func() {
-		RequestDownloadCallBack(appDetail.DownloadCallBackUrl)
-	}()
 
 	fileOp := files.NewFileOp()
 	var err error
@@ -693,6 +693,9 @@ func (r *RuntimeService) Update(req request.RuntimeUpdate) (err error) {
 
 	app, err := appRepo.GetFirst(repo.WithByID(appDetail.AppId))
 	if err != nil {
+		return err
+	}
+	if err := requireLocalOrCustomApp(app); err != nil {
 		return err
 	}
 	fileOp := files.NewFileOp()

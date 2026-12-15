@@ -774,111 +774,6 @@ const message = {
             'O endereço de acesso padrão é o IP do host. Para modificá-lo, acesse o item de configuração "Endereço de Acesso Padrão" na página de configurações do painel.',
         localIP: 'IP local',
     },
-    benchmarkSettings: {
-        imagePullHelp:
-            'A imagem {image} é grande e o download pode demorar, dependendo da velocidade da rede. Você pode configurar um espelho do registro para acelerar o download. Você pode fechar a janela da tarefa; o download continuará em segundo plano. Acompanhe o progresso na central de tarefas.',
-        settingsHelp:
-            'Prepare a imagem do Benchmark e um plano de teste. Você poderá criar um benchmark quando ambos estiverem prontos.',
-        imageAvailable: 'A imagem do Benchmark está pronta ({image})',
-        imageUnavailable: 'A imagem do Benchmark não foi encontrada ({image})',
-        retestServiceHelp:
-            'Os novos testes mantêm os parâmetros da tarefa. Confirme o serviço de modelos atual; as credenciais são obtidas do serviço selecionado.',
-        prepareHelp: 'Antes de criar um benchmark, prepare a imagem Benchmark e os planos de teste em {settings}.',
-        image: 'Imagem do Benchmark',
-        ready: 'Pronto',
-        unconfigured: 'Não configurado',
-        checkFailed: 'Falha na verificação',
-        imageMissing: 'A imagem necessária não foi encontrada. Baixe {image} no gerenciamento de imagens.',
-        imageReady: 'A imagem do Benchmark está pronta para criar testes.',
-        imageHelp:
-            'A imagem do Benchmark executa o cliente de carga e envia solicitações ao serviço de modelos selecionado.',
-        mainNodeHelp: 'Os testes são executados no nó principal. Prepare a imagem e o tokenizador nesse nó.',
-        goImages: 'Ir ao gerenciamento de imagens',
-        goModels: 'Ir aos downloads de modelos',
-        tokenizerHelp:
-            'Selecione um tokenizador do diretório de tokenizadores para codificar o texto de teste e contar tokens.',
-        tokenizerEmpty:
-            'Não há modelos disponíveis. Baixe um modelo com arquivos de tokenizador nos downloads de modelos.',
-        tokenizerEmptyWithDownload: 'Não há tokenizadores disponíveis. Abra {download} para baixar um.',
-        tokenizerInvalid: 'Este tokenizador está indisponível. Selecione outro ou baixe novamente.',
-        schemeHelp:
-            'Os planos de teste definem os parâmetros de solicitação, a concorrência e as regras de execução. Prepare pelo menos um plano disponível.',
-        schemeEmpty: 'Não há planos de teste disponíveis. Crie um primeiro.',
-        manageSchemes: 'Gerenciar planos de teste',
-        selectService: 'Selecione um serviço de modelos',
-        serviceHelp: 'Selecione um serviço e ajuste a URL se necessário.',
-        noServices: 'Não há serviços de modelos disponíveis. Adicione um primeiro.',
-        goModelServices: 'Ir aos serviços de modelos',
-        serviceUnsupported: 'Ainda não suportado',
-        unsupportedProtocol:
-            'Este protocolo de API não é compatível: {0}. Selecione um serviço de modelos que use OpenAI Chat Completions.',
-        unsupportedAuth:
-            'Este método de autenticação não é compatível: {0}. Selecione um serviço com autenticação Bearer.',
-        serviceModelsMissing:
-            'Este serviço não tem modelos configurados. Adicione modelos no gerenciamento de serviços de modelos.',
-        prerequisitesTitle: 'Conclua primeiro as configurações do teste',
-        prerequisitesMissing: 'Os seguintes pré-requisitos não estão prontos: {0}. Conclua-os nas configurações.',
-        precheckFailed:
-            'Não foi possível verificar os pré-requisitos do teste. Abra as configurações e verifique novamente.',
-        goSettings: 'Ir às configurações',
-    },
-    benchmarkOverview: {
-        comparison: 'Comparação de cenários e concorrência',
-        comparisonHelp: 'Clique em um cenário para ver os detalhes dessa combinação.',
-        sharedPrefix: 'Proporção de prefixo compartilhado',
-        sharedPrefixHelp:
-            'Tokens de prefixo configurados em relação ao tamanho da entrada; não é uma taxa medida de acertos de cache.',
-        singleRequestThroughput: 'Vazão de saída por solicitação',
-        singleRequestThroughputHelp:
-            'Tokens de saída das solicitações bem-sucedidas divididos pelo tempo total de ponta a ponta, incluindo a espera pelo primeiro token, em cada execução. Exibe a mediana das execuções válidas, ou — se faltarem dados.',
-        aggregateOutputThroughput: 'Vazão total de saída',
-        noResults: 'Nenhum resultado válido. Consulte o motivo da falha e os logs.',
-        noGroupResults: 'Nenhum resultado válido nesta combinação. Selecione outro cenário ou concorrência.',
-        partial:
-            'Resultados parciais: o teste não foi totalmente bem-sucedido. As métricas incluem apenas pontos válidos.',
-        highlights: 'Métricas principais',
-        aggregate: 'Mediana das execuções válidas nesta combinação. Clique em uma métrica para ver detalhes.',
-        trend: 'Tendência por concorrência',
-        std: 'Desvio padrão',
-        min: 'Mínimo',
-        max: 'Máximo',
-        tpot: 'Tempo por token de saída',
-        tpotHelp: 'Tempo médio de geração por token de saída após o primeiro token.',
-        itl: 'Latência entre tokens',
-        itlHelp: 'Tempo entre tokens consecutivos em uma resposta em streaming.',
-        e2el: 'Latência de ponta a ponta',
-        e2elHelp: 'Tempo entre o envio da requisição e o recebimento da resposta completa.',
-        requestHelp: 'Número de requisições concluídas por segundo.',
-        usageHelp:
-            'Medianas das execuções válidas nesta combinação, não os totais de requisições do teste inteiro. Consulte execuções anormais na aba de pontos.',
-        duration: 'Duração da execução',
-        throughput: 'Taxa de processamento',
-        latency: 'Latência',
-        usage: 'Requisições e uso (execuções válidas)',
-    },
-    modelDownloadExtra: {
-        downloadModel: 'Baixar modelo',
-        downloadTokenizer: 'Baixar tokenizador',
-        onlineDownload: 'Download online',
-        content: 'Conteúdo do download',
-        deleteFiles: 'Excluir também {0}',
-        deleteFilesPath: 'Excluir arquivos de {0}: {1}',
-    },
-    benchmarkTokenizer: {
-        title: 'Gerenciamento de tokenizadores',
-        uploadHelp: 'Envie um ZIP / tar.gz sem os pesos do modelo. Máximo: 128 MiB compactado e 256 MiB extraído.',
-        select: 'Selecionar um tokenizador',
-        selectHelp:
-            'Para testes offline, selecione um tokenizador gerenciado. A entrada personalizada aceita diretórios locais ou nomes de repositórios.',
-        deleteFilesHelp:
-            'Ao selecionar esta opção, o diretório {0} e todos os seus arquivos também serão excluídos permanentemente.',
-        deleteNameConfirm: 'Digite o nome do tokenizador para confirmar a exclusão: ',
-        deleteDirectoryWarning:
-            'Este tokenizador faz referência a um diretório existente. Excluir os arquivos removerá todo o diretório e seu conteúdo, incluindo os arquivos do modelo. Para remover apenas o registro do tokenizador, desmarque a caixa de seleção.',
-        deleteWarning: 'Excluir os arquivos pode causar falhas nos testes que estão usando este tokenizador.',
-        exists: 'Existe',
-        missing: 'Não existe',
-    },
     container: {
         nvidiaSupport: 'Suporte a GPU NVIDIA',
         nvidiaHelper:
@@ -1727,7 +1622,6 @@ const message = {
         detail: {
             dashboard: 'Visão Geral',
             skills_hub: 'Repositório de Skills',
-            ai_benchmark: 'Benchmark',
             groups: 'Grupos',
             hosts: 'Hosts',
             apps: 'Aplicativos',

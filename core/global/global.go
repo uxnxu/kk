@@ -52,12 +52,3 @@ func ResourceURL() string {
 	}
 	return "https://resource.1panel.pro/v2/resource"
 }
-func AppRepoURL() string {
-	if CONF.Base.IsEnterprise {
-		return "https://apps-assets.fit2cloud.com"
-	}
-	if CONF.Base.Edition != "intl" {
-		return "https://apps-assets.fit2cloud.com"
-	}
-	return "https://apps.1panel.pro"
-}

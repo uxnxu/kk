@@ -14,11 +14,11 @@ import (
 )
 
 var (
-	DB           *gorm.DB
-	MonitorDB    *gorm.DB
-	TaskDB       *gorm.DB
-	CoreDB       *gorm.DB
-	AlertDB      *gorm.DB
+	DB        *gorm.DB
+	MonitorDB *gorm.DB
+	TaskDB    *gorm.DB
+	CoreDB    *gorm.DB
+	AlertDB   *gorm.DB
 
 	LOG   *logrus.Logger
 	CONF  ServerConfig
@@ -28,8 +28,8 @@ var (
 
 	Dir SystemDir
 
-	Cron             *cron.Cron
-	MonitorCronID    cron.EntryID
+	Cron          *cron.Cron
+	MonitorCronID cron.EntryID
 
 	IsMaster bool
 
@@ -78,13 +78,4 @@ func ResourceURL() string {
 		return "https://resource.fit2cloud.com/1panel/resource/v2"
 	}
 	return "https://resource.1panel.pro/v2/resource"
-}
-func AppRepoURL() string {
-	if CONF.Base.IsEnterprise {
-		return "https://apps-assets.fit2cloud.com"
-	}
-	if CONF.Base.Edition != "intl" {
-		return "https://apps-assets.fit2cloud.com"
-	}
-	return "https://apps.1panel.pro"
 }

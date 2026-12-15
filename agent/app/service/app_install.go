@@ -724,6 +724,9 @@ func (a *AppInstallService) GetUpdateVersions(req request.AppUpdateVersion) ([]d
 	if err != nil {
 		return versions, err
 	}
+	if err := requireLocalOrCustomApp(app); err != nil {
+		return versions, err
+	}
 	details, err := appDetailRepo.GetBy(appDetailRepo.WithAppId(app.ID))
 	if err != nil {
 		return versions, err
@@ -980,6 +983,14 @@ func (a *AppInstallService) GetParams(id uint) (*response.AppConfig, error) {
 	res.WebUI = install.WebUI
 	res.Type = install.App.Type
 	rawCompose := install.DockerCompose
+	if !install.App.IsLocalApp() && !install.App.IsCustomApp() {
+		if err := validateAppDetailCompose([]byte(install.DockerCompose)); err != nil {
+			return nil, err
+		}
+		res.RawCompose = install.DockerCompose
+		res.IsEdit = true
+		return &res, nil
+	}
 	if err := ensureAppDetailCompose(install.App, &detail); err != nil {
 		var businessErr buserr.BusinessError
 		if !errors.As(err, &businessErr) || businessErr.Msg != "ErrAppVersionUnavailable" {

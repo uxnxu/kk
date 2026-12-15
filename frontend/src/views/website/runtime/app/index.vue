@@ -67,7 +67,7 @@ const appReq = reactive({
     type: props.appKey,
     page: 1,
     pageSize: 20,
-    resource: 'remote',
+    resource: 'all',
 });
 
 const changeApp = (appID: number) => {
@@ -107,16 +107,16 @@ const getApp = async (appkey: string, mode: string) => {
 
 const loadRuntimeAppResource = async () => {
     if (isOffline.value) {
-        return 'custom';
+        return 'all';
     }
     if (!isXpackOrEE.value) {
-        return 'remote';
+        return 'all';
     }
     try {
         const res = await getCurrentNodeCustomAppConfig();
         return resolveRuntimeAppResource(isOffline.value, res.data?.status);
     } catch (error) {
-        return 'remote';
+        return 'all';
     }
 };
 

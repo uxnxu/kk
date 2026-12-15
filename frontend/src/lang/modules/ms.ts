@@ -781,107 +781,6 @@ const message = {
             'Alamat akses lalai ialah IP hos. Untuk mengubahnya, pergi ke item konfigurasi "Alamat Akses Lalai" pada halaman tetapan panel.',
         localIP: 'IP Tempatan',
     },
-    benchmarkSettings: {
-        imagePullHelp:
-            'Imej {image} besar dan mungkin mengambil masa yang lama untuk dimuat turun, bergantung pada kelajuan rangkaian. Anda boleh mengkonfigurasi cermin registri untuk mempercepat muat turun. Anda boleh menutup dialog tugas; muat turun akan diteruskan di latar belakang. Lihat kemajuan di pusat tugas.',
-        settingsHelp:
-            'Sediakan imej Benchmark dan skema ujian dahulu. Anda boleh mencipta penanda aras apabila kedua-duanya sedia.',
-        imageAvailable: 'Imej Benchmark sedia ({image})',
-        imageUnavailable: 'Imej Benchmark tidak ditemui ({image})',
-        prepareHelp: 'Sebelum mencipta penanda aras, sediakan imej Benchmark dan skema ujian dalam {settings}.',
-        image: 'Imej Benchmark',
-        ready: 'Sedia',
-        unconfigured: 'Belum dikonfigurasi',
-        checkFailed: 'Semakan gagal',
-        imageMissing: 'Imej yang diperlukan tidak ditemui. Tarik {image} dalam pengurusan imej.',
-        imageReady: 'Imej Benchmark sedia untuk mencipta ujian.',
-        imageHelp:
-            'Imej Benchmark menjalankan klien ujian beban dan menghantar permintaan ke perkhidmatan model yang dipilih.',
-        mainNodeHelp: 'Penanda aras dijalankan pada nod utama. Sediakan imej dan tokenizer pada nod tersebut.',
-        goImages: 'Ke pengurusan imej',
-        goModels: 'Ke muat turun model',
-        tokenizerHelp: 'Pilih tokenizer daripada direktori tokenizer untuk mengekod teks ujian dan mengira token.',
-        tokenizerEmpty:
-            'Tiada model tersedia. Muat turun model yang mengandungi fail tokenizer di halaman muat turun model.',
-        tokenizerEmptyWithDownload: 'Tiada tokenizer tersedia. Buka {download} untuk memuat turun.',
-        tokenizerInvalid: 'Tokenizer ini tidak tersedia. Pilih yang lain atau muat turun semula.',
-        schemeHelp:
-            'Skema ujian menentukan parameter permintaan, keserentakan dan peraturan pelaksanaan. Sediakan sekurang-kurangnya satu skema yang tersedia.',
-        schemeEmpty: 'Tiada skema ujian tersedia. Cipta skema dahulu.',
-        manageSchemes: 'Urus skema ujian',
-        selectService: 'Pilih perkhidmatan model',
-        serviceHelp: 'Pilih perkhidmatan model; ubah URL jika perlu.',
-        noServices: 'Tiada perkhidmatan model tersedia. Tambah perkhidmatan model dahulu.',
-        goModelServices: 'Ke perkhidmatan model',
-        serviceUnsupported: 'Belum disokong',
-        unsupportedProtocol:
-            'Protokol API ini tidak disokong: {0}. Pilih perkhidmatan model yang menggunakan OpenAI Chat Completions.',
-        unsupportedAuth:
-            'Kaedah pengesahan ini tidak disokong: {0}. Pilih perkhidmatan yang menggunakan pengesahan Bearer.',
-        serviceModelsMissing:
-            'Perkhidmatan ini belum mempunyai model. Tambah model dalam pengurusan perkhidmatan model.',
-        prerequisitesTitle: 'Lengkapkan tetapan penanda aras dahulu',
-        prerequisitesMissing: 'Prasyarat berikut belum sedia: {0}. Lengkapkannya dalam tetapan.',
-        precheckFailed: 'Tidak dapat menyemak prasyarat penanda aras. Buka tetapan dan semak semula.',
-        goSettings: 'Ke tetapan',
-        retestServiceHelp:
-            'Ujian semula mengekalkan parameter tugas. Sahkan perkhidmatan model semasa; kelayakan dimuatkan daripada perkhidmatan yang dipilih.',
-    },
-    benchmarkOverview: {
-        comparison: 'Perbandingan senario dan keserentakan',
-        comparisonHelp: 'Klik nama senario untuk melihat butiran gabungan itu.',
-        sharedPrefix: 'Nisbah awalan dikongsi',
-        sharedPrefixHelp:
-            'Nisbah token awalan yang dikonfigurasi kepada panjang input, bukan kadar hit cache yang diukur.',
-        singleRequestThroughput: 'Daya pemprosesan output setiap permintaan',
-        singleRequestThroughputHelp:
-            'Token output permintaan berjaya dibahagi dengan jumlah masa hujung ke hujungnya, termasuk masa menunggu token pertama, bagi setiap larian. Memaparkan median larian sah, atau — jika data tiada.',
-        aggregateOutputThroughput: 'Jumlah daya pemprosesan output',
-        noResults: 'Tiada keputusan ujian yang sah. Semak sebab kegagalan dan log.',
-        noGroupResults: 'Tiada keputusan sah untuk gabungan ini. Pilih senario atau keserentakan lain.',
-        partial: 'Keputusan separa: ujian tidak berjaya sepenuhnya. Metrik hanya merangkumi titik yang sah.',
-        highlights: 'Metrik utama',
-        aggregate: 'Median pelaksanaan sah bagi gabungan ini. Klik metrik untuk butiran.',
-        trend: 'Trend keserentakan',
-        std: 'Sisihan piawai',
-        min: 'Minimum',
-        max: 'Maksimum',
-        tpot: 'Masa setiap token output',
-        tpotHelp: 'Purata masa penjanaan setiap token output selepas token pertama.',
-        itl: 'Kependaman antara token',
-        itlHelp: 'Masa antara token berturutan dalam respons penstriman.',
-        e2el: 'Kependaman hujung ke hujung',
-        e2elHelp: 'Masa dari penghantaran permintaan hingga penerimaan respons lengkap.',
-        requestHelp: 'Bilangan permintaan yang selesai setiap saat.',
-        usageHelp:
-            'Median pelaksanaan sah bagi gabungan ini, bukan jumlah permintaan keseluruhan ujian. Lihat pelaksanaan tidak normal dalam tab titik.',
-        duration: 'Tempoh pelaksanaan',
-        throughput: 'Daya pemprosesan',
-        latency: 'Kependaman',
-        usage: 'Permintaan dan penggunaan (pelaksanaan sah)',
-    },
-    modelDownloadExtra: {
-        downloadModel: 'Muat turun model',
-        downloadTokenizer: 'Muat turun tokenizer',
-        onlineDownload: 'Muat turun dalam talian',
-        content: 'Kandungan muat turun',
-        deleteFiles: 'Padam {0} juga',
-        deleteFilesPath: 'Padam fail {0}: {1}',
-    },
-    benchmarkTokenizer: {
-        title: 'Pengurusan tokenizer',
-        uploadHelp: 'Muat naik ZIP / tar.gz tanpa pemberat model. Had: 128 MiB dimampatkan, 256 MiB selepas diekstrak.',
-        select: 'Pilih tokenizer',
-        selectHelp:
-            'Untuk ujian luar talian, pilih tokenizer terurus. Input tersuai menerima direktori setempat atau nama repositori.',
-        deleteFilesHelp: 'Jika ditandakan, direktori {0} dan semua failnya juga akan dipadam secara kekal.',
-        deleteNameConfirm: 'Masukkan nama tokenizer untuk mengesahkan pemadaman: ',
-        deleteDirectoryWarning:
-            'Tokenizer ini merujuk kepada direktori sedia ada. Memadam fail akan memadam seluruh direktori dan semua kandungannya, termasuk fail model. Untuk membuang rekod tokenizer sahaja, nyahpilih kotak semak.',
-        deleteWarning: 'Memadam fail boleh menyebabkan ujian yang sedang menggunakan tokenizer ini gagal.',
-        exists: 'Wujud',
-        missing: 'Tiada',
-    },
     container: {
         nvidiaSupport: 'Sokongan GPU NVIDIA',
         nvidiaHelper:
@@ -1728,7 +1627,6 @@ const message = {
         detail: {
             dashboard: 'Overview',
             skills_hub: 'Repositori Skills',
-            ai_benchmark: 'Penanda Aras',
             groups: 'Kumpulan',
             hosts: 'Hos',
             apps: 'Aplikasi',

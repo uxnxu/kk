@@ -772,108 +772,6 @@ const message = {
             'デフォルトアクセスアドレスはホストIPです。変更するには、パネル設定ページの「デフォルトアクセスアドレス」設定項目へ移動してください。',
         localIP: 'ローカルIP',
     },
-    benchmarkSettings: {
-        imagePullHelp:
-            '{image} はサイズが大きいため、ネットワーク速度によっては取得に時間がかかります。レジストリミラーを設定すると、取得を高速化できます。タスクダイアログを閉じても取得はバックグラウンドで続行されます。進捗はタスクセンターで確認できます。',
-        settingsHelp:
-            'Benchmark イメージとテストプランを準備してください。両方の準備が完了すると、ベンチマークを作成できます。',
-        imageAvailable: 'Benchmark イメージは準備済みです（{image}）',
-        imageUnavailable: 'Benchmark イメージが見つかりません（{image}）',
-        retestServiceHelp:
-            '再テストではタスクのパラメーターを引き継ぎます。現在のモデルサービスを確認してください。認証情報は選択したサービスから読み込まれます。',
-        prepareHelp: 'ベンチマークを作成する前に、{settings} で Benchmark イメージとテストプランを準備してください。',
-        image: 'Benchmark イメージ',
-        ready: '準備完了',
-        unconfigured: '未設定',
-        checkFailed: '確認失敗',
-        imageMissing: '必要なイメージが見つかりません。イメージ管理で {image} を取得してください。',
-        imageReady: 'Benchmark イメージの準備ができました。ベンチマークを作成できます。',
-        imageHelp:
-            'Benchmark イメージは負荷テストクライアントを実行し、選択したモデルサービスにリクエストを送信します。',
-        mainNodeHelp:
-            'ベンチマークはメインノードで実行されます。イメージとトークナイザーをメインノードで準備してください。',
-        goImages: 'イメージ管理へ',
-        goModels: 'モデルダウンロードへ',
-        tokenizerHelp: 'トークナイザーディレクトリから選択し、テスト文のエンコードとトークン数の計測に使用します。',
-        tokenizerEmpty:
-            '利用できるモデルがありません。モデルダウンロードでトークナイザーファイルを含むモデルをダウンロードしてください。',
-        tokenizerEmptyWithDownload: '利用可能なトークナイザーがありません。{download}からダウンロードしてください。',
-        tokenizerInvalid: 'このトークナイザーは利用できません。別のものを選択するか、再ダウンロードしてください。',
-        schemeHelp:
-            'テストプランはリクエストパラメーター、同時実行数、実行ルールを定義します。利用できるプランを少なくとも 1 つ準備してください。',
-        schemeEmpty: '利用できるテストプランがありません。先にプランを作成してください。',
-        manageSchemes: 'テストプランの管理',
-        selectService: 'モデルサービスを選択',
-        serviceHelp: 'モデルサービスを選択し、必要に応じてリクエストURLを変更してください。',
-        noServices: '利用できるモデルサービスがありません。先にモデルサービスを追加してください。',
-        goModelServices: 'モデルサービスへ',
-        serviceUnsupported: '未対応',
-        unsupportedProtocol:
-            'この API プロトコルには対応していません: {0}。OpenAI Chat Completions を使用するモデルサービスを選択してください。',
-        unsupportedAuth: 'この認証方式には対応していません: {0}。Bearer 認証を使用するサービスを選択してください。',
-        serviceModelsMissing:
-            'このサービスにはモデルが設定されていません。モデルサービス管理でモデルを追加してください。',
-        prerequisitesTitle: '先にベンチマーク設定を完了してください',
-        prerequisitesMissing: '次の準備が完了していません: {0}。設定で準備を完了してください。',
-        precheckFailed: 'ベンチマークの前提条件を確認できませんでした。設定を開いてもう一度確認してください。',
-        goSettings: '設定へ',
-    },
-    benchmarkOverview: {
-        comparison: 'シナリオと同時実行数の比較',
-        comparisonHelp: 'シナリオ名をクリックすると、その組み合わせの詳細を表示します。',
-        sharedPrefix: '共有プレフィックス比率',
-        sharedPrefixHelp:
-            '入力長に対する設定済みプレフィックストークン数の割合です。実測のキャッシュヒット率ではありません。',
-        singleRequestThroughput: 'リクエスト単位の出力スループット',
-        singleRequestThroughputHelp:
-            '各実行で成功したリクエストの出力トークン総数を、最初のトークンの待ち時間を含む合計応答時間で割ります。有効な実行の中央値を表示し、データがない場合は — を表示します。',
-        aggregateOutputThroughput: '合計出力スループット',
-        noResults: '有効なテスト結果がありません。失敗の原因とログを確認してください。',
-        noGroupResults: 'この組み合わせに有効な結果はありません。シナリオまたは同時実行数を変更してください。',
-        partial: '部分的な結果：テストは完全には成功していません。有効な測定点のみを表示します。',
-        highlights: '主要指標',
-        aggregate: 'この組み合わせの有効な実行の中央値です。指標をクリックすると詳細を表示します。',
-        trend: '同時実行数による推移',
-        std: '標準偏差',
-        min: '最小値',
-        max: '最大値',
-        tpot: '出力トークンあたりの時間',
-        tpotHelp: '最初のトークン以降の、出力トークンあたりの平均生成時間。',
-        itl: 'トークン間レイテンシ',
-        itlHelp: 'ストリーミング応答の連続するトークン間の時間。',
-        e2el: 'エンドツーエンドのレイテンシ',
-        e2elHelp: 'リクエスト送信から応答の受信完了までの時間。',
-        requestHelp: '1 秒あたりに完了したリクエスト数。',
-        usageHelp:
-            'この組み合わせの有効な実行の中央値であり、テスト全体のリクエスト総数ではありません。異常な実行は測定点タブで確認してください。',
-        duration: '実行時間',
-        throughput: 'スループット',
-        latency: 'レイテンシ',
-        usage: 'リクエストと使用量（有効な実行）',
-    },
-    modelDownloadExtra: {
-        downloadModel: 'モデルをダウンロード',
-        downloadTokenizer: 'トークナイザーをダウンロード',
-        onlineDownload: 'オンラインダウンロード',
-        content: 'ダウンロード内容',
-        deleteFiles: '{0}も削除',
-        deleteFilesPath: '{0}のファイルを削除：{1}',
-    },
-    benchmarkTokenizer: {
-        title: 'トークナイザー管理',
-        uploadHelp:
-            'モデルの重みを含まない ZIP / tar.gz をアップロードしてください。圧縮時 128 MiB、展開後 256 MiB まで。',
-        select: 'トークナイザーを選択',
-        selectHelp:
-            'オフラインでは管理リストから選択してください。カスタム入力ではローカルパスやリポジトリ名も使えます。',
-        deleteFilesHelp: '選択すると、ディレクトリ {0} とその中のすべてのファイルも完全に削除されます。',
-        deleteNameConfirm: '削除を確認するには、トークナイザー名を入力してください：',
-        deleteDirectoryWarning:
-            'このトークナイザーは既存のディレクトリを参照しています。ファイルを削除すると、モデルファイルを含むディレクトリ全体とそのすべての内容が削除されます。トークナイザーの登録のみを削除する場合は、チェックを外してください。',
-        deleteWarning: 'ファイルを削除すると、このトークナイザーを使用中のテストが失敗する可能性があります。',
-        exists: '存在する',
-        missing: '存在しない',
-    },
     container: {
         nvidiaSupport: 'NVIDIA GPU サポート',
         nvidiaHelper:
@@ -1697,7 +1595,6 @@ const message = {
         detail: {
             dashboard: '概要',
             skills_hub: 'Skills リポジトリ',
-            ai_benchmark: 'ベンチマーク',
             groups: 'グループ',
             hosts: 'ホスト',
             apps: 'アプリケーション',

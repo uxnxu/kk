@@ -19,7 +19,7 @@ type IAppRepo interface {
 	OrderByRecommend() DBOption
 	GetRecommend() DBOption
 	WithResource(resource string) DBOption
-	WithNotLocal() DBOption
+	WithLocalAndCustom() DBOption
 	WithByLikeName(name string) DBOption
 	WithKeyIn(keys []string) DBOption
 	WithArch(arch string) DBOption
@@ -92,9 +92,9 @@ func (a AppRepo) WithResource(resource string) DBOption {
 	}
 }
 
-func (a AppRepo) WithNotLocal() DBOption {
+func (a AppRepo) WithLocalAndCustom() DBOption {
 	return func(g *gorm.DB) *gorm.DB {
-		return g.Where("resource != 'local'")
+		return g.Where("resource IN ?", []string{constant.AppResourceLocal, constant.AppResourceCustom})
 	}
 }
 

@@ -48,7 +48,6 @@ export interface GlobalState {
     entrance: string;
     csrfToken: string;
     // context
-    hasNewVersion: boolean;
     lastFilePath: string;
     currentDB: string;
     currentPgDB: string;
