@@ -84,7 +84,7 @@ import AppCard from '@/views/app-store/apps/app/index.vue';
 import MainDiv from '@/components/main-div/index.vue';
 import { jumpToInstall } from '@/utils/app';
 import { useGlobalStore } from '@/composables/useGlobalStore';
-const { isOffline, isMobile, isMaster, isXpackOrEE, isAdmin } = useGlobalStore();
+const { isOffline, isMobile, isMaster, isXpackOrEE, isAdmin, isProductPro } = useGlobalStore();
 
 const paginationConfig = reactive({
     currentPage: 1,
