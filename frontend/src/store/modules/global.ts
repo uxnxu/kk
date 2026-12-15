@@ -47,7 +47,7 @@ const GlobalStore = defineStore('GlobalState', {
         isLogin: false,
         entrance: '',
         // context
-        hasNewVersion: false,
+        
         lastFilePath: '',
         currentDB: '',
         currentPgDB: '',
