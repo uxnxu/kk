@@ -21,7 +21,7 @@ import (
 	"gorm.io/gorm/logger"
 )
 
-func TestAppIconEndpointPreservesRemoteAndHistoricalSources(t *testing.T) {
+func TestAppIconEndpointSupportsCustomAndHistoricalSources(t *testing.T) {
 	db, err := gorm.Open(sqlite.Open(filepath.Join(t.TempDir(), "icons.db")), &gorm.Config{
 		Logger: logger.Default.LogMode(logger.Silent),
 	})
@@ -55,7 +55,7 @@ func TestAppIconEndpointPreservesRemoteAndHistoricalSources(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	app := model.App{Key: "php", Resource: constant.AppResourceRemote}
+	app := model.App{Key: "php", Resource: constant.AppResourceCustom}
 	if err := db.Create(&app).Error; err != nil {
 		t.Fatal(err)
 	}
