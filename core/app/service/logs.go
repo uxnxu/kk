@@ -1,7 +1,6 @@
 package service
 
 import (
-
 	"github.com/1Panel-dev/1Panel/core/buserr"
 	"github.com/1Panel-dev/1Panel/core/utils/common"
 	geo2 "github.com/1Panel-dev/1Panel/core/utils/geo"
@@ -15,7 +14,6 @@ import (
 )
 
 type LogService struct{}
-
 
 type ILogService interface {
 	CreateLoginLog(operation model.LoginLog) error
