@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+BASE_DIR=/opt
+ORIGINAL_PORT=9999
+ORIGINAL_VERSION=@VERSION@
+ORIGINAL_USERNAME=admin
+ORIGINAL_PASSWORD=@PASSWORD@
+ORIGINAL_ENTRANCE=@ENTRANCE@
+LANGUAGE=zh
+PANEL_EDITION=cn
+
+set -Eeuo pipefail
+
+usage() {
+  printf 'Usage: 1pctl {start|stop|restart|status|logs|version}\n'
+}
+
+case "${1:-}" in
+  start)
+    systemctl start 1panel-core.service 1panel-agent.service
+    ;;
+  stop)
+    systemctl stop 1panel-agent.service 1panel-core.service
+    ;;
+  restart)
+    systemctl restart 1panel-core.service 1panel-agent.service
+    ;;
+  status)
+    systemctl --no-pager --full status 1panel-core.service 1panel-agent.service
+    ;;
+  logs)
+    journalctl --follow -u 1panel-core.service -u 1panel-agent.service
+    ;;
+  version)
+    printf '%s\n' "$ORIGINAL_VERSION"
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
